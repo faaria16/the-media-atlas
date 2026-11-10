@@ -28,8 +28,8 @@ if not ACCESS_TOKEN:
 
 API_URL = "https://api.themoviedb.org/3/movie/popular"
 
-# Collect 100 movies for our initial test
-TARGET_MOVIES = 100
+# Collect 1000 movies for our second test
+TARGET_MOVIES = 1000
 
 # Where our collected data will be saved
 OUTPUT_DIR = PROJECT_ROOT / "data" / "raw"

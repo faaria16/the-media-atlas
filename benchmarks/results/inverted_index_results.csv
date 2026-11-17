@@ -1,0 +1,9 @@
+dataset_size,algorithm,query,median_search_time_ms,index_build_time_ms,results_found,postings_accessed,repetitions
+100,Inverted Index OR,dark knight,0.002100015990436077,1.7668500076979399,5,5,20
+100,Inverted Index AND,dark knight,0.001400010660290718,1.7668500076979399,0,0,20
+250,Inverted Index OR,dark knight,0.002300017513334751,4.399799974635243,11,11,20
+250,Inverted Index AND,dark knight,0.0014999823179095984,4.399799974635243,0,0,20
+500,Inverted Index OR,dark knight,0.003400025889277458,9.099400020204484,22,24,20
+500,Inverted Index AND,dark knight,0.002500019036233425,9.099400020204484,2,24,20
+1000,Inverted Index OR,dark knight,0.004250003257766366,18.711799988523126,36,38,20
+1000,Inverted Index AND,dark knight,0.002649991074576974,18.711799988523126,2,38,20

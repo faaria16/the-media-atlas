@@ -1,6 +1,5 @@
 import re
 
-
 def tokenize(text):
     """
     Convert text into lowercase words.
@@ -32,7 +31,6 @@ def build_inverted_index(movies):
             index[word].append(movie_position)
 
     return index
-
 
 
 def inverted_index_search(index, movies, query, match_mode="OR"):

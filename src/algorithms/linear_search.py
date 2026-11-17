@@ -1,4 +1,3 @@
-
 def linear_search_exact(movies, query):
     """
     Find movies whose titles exactly match the query.

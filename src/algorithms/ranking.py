@@ -73,11 +73,21 @@ def score_movies(movies, query):
     ]
 
 
-def rank_movies(movies, query):
+def rank_movies(movies, query, max_popularity=None):
     """
     Rank all matching movies using comparison-based sorting.
     """
-    scored_movies = score_movies(movies, query)
+
+    if max_popularity is None:
+        max_popularity = max(
+            (max(0, movie.get("popularity", 0)) for movie in movies),
+            default=0
+        )
+
+    scored_movies = [
+        score_movie(movie, query, max_popularity)
+        for movie in movies
+    ]
 
     return sorted(
         scored_movies,

@@ -1,0 +1,593 @@
+/* ----------------------------------------
+   THE MEDIA ATLAS - GLOBAL STYLES
+---------------------------------------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #101114;
+    color: #f1f0ed;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ----------------------------------------
+   HEADER
+---------------------------------------- */
+
+header {
+    border-bottom: 1px solid #29292e;
+    padding: 24px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #e5b96c;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #f1f0ed;
+}
+
+.header-label {
+    color: #92929a;
+    font-size: 0.85rem;
+}
+
+/* ----------------------------------------
+   HERO SECTION
+---------------------------------------- */
+
+.hero {
+    text-align: center;
+    padding: 90px 20px 50px;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+}
+
+.hero h1 span {
+    color: #e5b96c;
+}
+
+.hero p {
+    color: #a5a5ad;
+    font-size: 1.05rem;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* ----------------------------------------
+   SEARCH SECTION
+---------------------------------------- */
+
+.search-section {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.search-box {
+    display: flex;
+    background-color: #1b1b20;
+    border: 1px solid #35353c;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.search-box:focus-within {
+    border-color: #e5b96c;
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 18px 20px;
+    color: #f1f0ed;
+    font-size: 1rem;
+    min-width: 0;
+}
+
+.search-box input::placeholder {
+    color: #777780;
+}
+
+.search-box button {
+    background-color: #e5b96c;
+    color: #101114;
+    border: none;
+    padding: 0 28px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-box button:hover {
+    background-color: #f0ca86;
+}
+
+/* ----------------------------------------
+   SEARCH OPTIONS
+---------------------------------------- */
+
+.search-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.option-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.option-group label {
+    color: #92929a;
+    font-size: 0.8rem;
+}
+
+.option-group select {
+    background-color: #1b1b20;
+    color: #f1f0ed;
+    border: 1px solid #35353c;
+    border-radius: 8px;
+    padding: 10px 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.option-group select:focus {
+    border-color: #e5b96c;
+}
+
+/* ----------------------------------------
+   RESULTS SECTION
+---------------------------------------- */
+
+.results-section {
+    padding: 60px 0;
+}
+
+.results-heading {
+    margin-bottom: 22px;
+}
+
+.results-heading h2 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+/* Search statistics */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #1c1c22;
+    border: 1px solid #303038;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-label {
+    color: #92929a;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.stat-value {
+    color: #d4af65;
+    font-size: 1.6rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.stat-algorithm {
+    font-size: 1.15rem;
+}
+
+.stat-detail {
+    color: #777780;
+    font-size: 0.8rem;
+}
+
+/* Responsive statistics */
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+}
+
+/* ----------------------------------------
+   MOVIE GRID
+---------------------------------------- */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.movie-card {
+    background-color: #1b1b20;
+    border: 1px solid #29292e;
+    border-radius: 12px;
+    overflow: visible;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    border-color: #e5b96c;
+    position: relative;
+    z-index: 10;
+}
+
+/* Poster and synopsis interaction */
+
+.poster-wrapper {
+    position: relative;
+    overflow: visible;
+    cursor: pointer;
+}
+
+.movie-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    background-color: #29292e;
+    transition: height 0.3s ease;
+    border-radius: 11px 11px 0 0;
+    width: 100%;
+}
+
+
+
+.movie-overview-overlay {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 320px;
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+    padding: 24px;
+    background: rgba(16, 17, 20, 0.98);
+    border: 1px solid #35353c;
+    border-radius: 0 12px 12px 0;
+    color: #d5d5db;
+    font-size: 0.95rem;
+    line-height: 1.8;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+}
+
+/* Show synopsis on hover or click */
+
+.poster-wrapper:hover .movie-overview-overlay,
+.poster-wrapper.overview-visible .movie-overview-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Movie details */
+
+.movie-info {
+    padding: 18px;
+}
+
+.movie-info h3 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.movie-meta {
+    color: #e5b96c;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.movie-score {
+    display: inline-block;
+    margin-top: 12px;
+    color: #e5b96c;
+    font-size: 0.85rem;
+}
+
+/* ----------------------------------------
+   MESSAGES
+---------------------------------------- */
+
+.message {
+    text-align: center;
+    color: #92929a;
+    padding: 40px 20px;
+}
+
+.error-message {
+    color: #e88b8b;
+}
+
+/* ----------------------------------------
+   FOOTER
+---------------------------------------- */
+
+footer {
+    border-top: 1px solid #29292e;
+    padding: 30px 20px;
+    text-align: center;
+    color: #777780;
+    font-size: 0.8rem;
+    margin-top: 60px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* ----------------------------------------
+   RESPONSIVE DESIGN
+---------------------------------------- */
+
+@media (max-width: 600px) {
+    .header-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 60px 15px 35px;
+    }
+
+    .search-box button {
+        padding: 0 18px;
+    }
+
+    .search-options {
+        gap: 14px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 16px;
+    }
+}
+
+
+/* ----------------------------------------
+   MOVIE SPOTLIGHT
+---------------------------------------- */
+
+.movie-spotlight {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    animation: spotlightFadeIn 0.2s ease;
+}
+
+.spotlight-card {
+    display: flex;
+
+    width: 75vw;
+    max-width: 1100px;
+    max-height: 80vh;
+
+    background: #1b1b20;
+    border: 1px solid #e5b96c;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+    animation: spotlightZoomIn 0.2s ease;
+}
+
+.spotlight-poster {
+    width: 35%;
+    max-width: 400px;
+
+    object-fit: cover;
+    flex-shrink: 0;
+
+    background-color: #29292e;
+}
+
+.spotlight-content {
+    flex: 1;
+
+    padding: 40px;
+
+    overflow-y: auto;
+    color: #d5d5db;
+}
+
+.spotlight-content h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.spotlight-meta {
+    color: #e5b96c;
+    font-size: 1rem;
+    margin-bottom: 16px;
+}
+
+.spotlight-score {
+    color: #e5b96c;
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+}
+
+.spotlight-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.spotlight-synopsis {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #d5d5db;
+}
+
+/* Spotlight animations */
+
+@keyframes spotlightFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes spotlightZoomIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Smaller screens */
+
+@media (max-width: 768px) {
+    .movie-spotlight {
+        padding: 15px;
+    }
+
+    .spotlight-card {
+        width: 95vw;
+        max-height: 90vh;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .spotlight-poster {
+        width: 100%;
+        max-width: none;
+        height: 300px;
+    }
+
+    .spotlight-content {
+        padding: 24px;
+        overflow-y: visible;
+    }
+
+    .spotlight-content h2 {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* ----------------------------------------
+   RESULTS SORTING
+---------------------------------------- */
+
+.sort-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.sort-container label {
+    color: #d5d5db;
+    font-size: 0.9rem;
+}
+
+.sort-select {
+    background-color: #1b1b20;
+    color: #e5b96c;
+    border: 1px solid #35353c;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.sort-select:hover,
+.sort-select:focus {
+    border-color: #e5b96c;
+}
+
+.sort-select option {
+    background-color: #1b1b20;
+    color: #d5d5db;
+}
+
+@media (max-width: 600px) {
+    .sort-container {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}

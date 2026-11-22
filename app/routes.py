@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, render_template
 
 from app.data import load_movies
 
@@ -30,12 +30,7 @@ movie_inverted_index = build_inverted_index(movies)
 
 @main.route("/")
 def home():
-    return jsonify({
-        "project": "The Media Atlas",
-        "message": "Welcome to The Media Atlas API!",
-        "status": "running",
-        "total_movies": len(movies)
-    })
+    return render_template("index.html")
 
 
 @main.route("/health")

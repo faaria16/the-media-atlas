@@ -14,6 +14,11 @@ main = Blueprint("main", __name__)
 # Load movies and prepare search structures once at startup.
 movies = load_movies()
 
+dataset_max_popularity = max(
+    (max(0, movie.get("popularity", 0)) for movie in movies),
+    default=0
+)
+
 sorted_movies = sorted(
     movies,
     key=lambda movie: movie["title"].strip().lower()
@@ -69,7 +74,11 @@ def search():
     else:
         return jsonify({"error": "Unknown search algorithm"}), 400
 
-    ranked_results = rank_movies(results, query)
+    ranked_results = rank_movies(
+        results,
+        query,
+        max_popularity=dataset_max_popularity
+    )
 
     return jsonify({
         "query": query,
@@ -92,7 +101,13 @@ def recommendations():
     if k < 1 or k > 50:
         return jsonify({"error": "k must be between 1 and 50"}), 400
 
-    results = top_k_movies(movies, query, k)
+    results = top_k_movies(
+        movies,
+        query,
+        k,
+        max_popularity=dataset_max_popularity
+    )
+
 
     return jsonify({
         "query": query,

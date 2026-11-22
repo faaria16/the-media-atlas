@@ -1,6 +1,5 @@
 import re
 
-
 def tokenize(text):
     """Convert text into lowercase words."""
     return re.findall(r"\b\w+\b", text.lower())
@@ -56,16 +55,17 @@ def score_movie(movie, query, max_popularity):
     }
 
 
-def score_movies(movies, query):
+def score_movies(movies, query, max_popularity=None):
     """Calculate combined scores for all movies."""
 
     if not movies:
         return []
 
-    max_popularity = max(
-        (max(0, movie.get("popularity", 0)) for movie in movies),
-        default=0
-    )
+    if max_popularity is None:
+        max_popularity = max(
+            (max(0, movie.get("popularity", 0)) for movie in movies),
+            default=0
+        )
 
     return [
         score_movie(movie, query, max_popularity)
@@ -78,16 +78,7 @@ def rank_movies(movies, query, max_popularity=None):
     Rank all matching movies using comparison-based sorting.
     """
 
-    if max_popularity is None:
-        max_popularity = max(
-            (max(0, movie.get("popularity", 0)) for movie in movies),
-            default=0
-        )
-
-    scored_movies = [
-        score_movie(movie, query, max_popularity)
-        for movie in movies
-    ]
+    scored_movies = score_movies(movies, query, max_popularity)
 
     return sorted(
         scored_movies,
@@ -136,7 +127,7 @@ def _sift_down(heap, position):
         position = smallest
 
 
-def top_k_movies(movies, query, k=10):
+def top_k_movies(movies, query, k=10, max_popularity=None):
     """
     Retrieve the K highest-scoring movies using a custom min-heap.
 
@@ -146,10 +137,11 @@ def top_k_movies(movies, query, k=10):
     if k <= 0 or not movies:
         return []
 
-    max_popularity = max(
-        (max(0, movie.get("popularity", 0)) for movie in movies),
-        default=0
-    )
+    if max_popularity is None:
+        max_popularity = max(
+            (max(0, movie.get("popularity", 0)) for movie in movies),
+             default=0
+        )
 
     heap = []
 

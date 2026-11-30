@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="The Media Atlas — an interactive exploration of searching and ranking algorithms, demonstrated through a collection of 100,000 movies."
+    >
+
+    <meta name="theme-color" content="#100D14">
+
+    <title>The Media Atlas | Algorithm Engineering Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span>
+                <span class="wordmark-gradient">MEDIA</span>
+                <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="pages/search.html" class="nav-link">Search</a>
+                <a href="algorithms/index.html" class="nav-link">Algorithm Explorer</a>
+                <a href="pages/about.html" class="nav-link">About</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- Main content -->
+    <main id="main-content">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-glow"></div>
+
+            <div class="container hero-content">
+
+                <span class="eyebrow">AN INTERACTIVE ALGORITHM ENGINEERING PROJECT</span>
+
+                <h1>
+                    Explore the Algorithms<br>
+                    Behind <span class="text-gradient">Movie Search.</span>
+                </h1>
+
+                <p class="hero-description">
+                    An interactive exploration of searching and ranking algorithms,
+                    demonstrated through a collection of 100,000 movies.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="pages/search.html" class="btn btn-primary">
+                        Start Searching
+                        <span aria-hidden="true">&#8594;</span>
+                    </a>
+
+                    <a href="algorithms/index.html" class="btn btn-secondary">
+                        Explore Algorithms
+                    </a>
+                </div>
+
+                <div class="hero-meta">
+                    <span>100,000 Movies</span>
+                    <span class="hero-meta-divider"></span>
+                    <span>6 Algorithms & Strategies</span>
+                    <span class="hero-meta-divider"></span>
+                    <span>Interactive Demonstrations</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Algorithm Overview -->
+        <section class="section algorithm-preview" id="algorithms">
+            <div class="container">
+
+                <div class="section-header">
+                    <span class="eyebrow">WHAT WE EXPLORE</span>
+                    <h2>Six approaches. <span class="text-gradient">Different trade-offs.</span></h2>
+                    <p>
+                        Explore how different algorithms approach searching and ranking,
+                        and how their performance changes as the dataset grows.
+                    </p>
+                </div>
+
+                <!-- Search algorithms -->
+                <div class="algorithm-group">
+
+                    <div class="algorithm-group-heading">
+                        <div>
+                            <h3>Search Algorithms</h3>
+                            <p>Four ways to find movies within a dataset.</p>
+                        </div>
+
+                        <span class="pill">4 Algorithms</span>
+                    </div>
+
+                    <div class="algorithm-grid">
+
+                        <a href="algorithms/linear-search.html" class="algorithm-card">
+                            <div class="algorithm-card-top">
+                                <span class="algorithm-number">01</span>
+                                <span class="algorithm-complexity">O(n)</span>
+                            </div>
+
+                            <h3>Linear Search</h3>
+
+                            <p>
+                                Examine elements sequentially until a match is found
+                                or the dataset is exhausted.
+                            </p>
+
+                            <span class="algorithm-card-link">
+                                Explore algorithm <span aria-hidden="true">&#8594;</span>
+                            </span>
+                        </a>
+
+                        <a href="algorithms/binary-search.html" class="algorithm-card">
+                            <div class="algorithm-card-top">
+                                <span class="algorithm-number">02</span>
+                                <span class="algorithm-complexity">O(log n)</span>
+                            </div>
+
+                            <h3>Binary Search</h3>
+
+                            <p>
+                                Repeatedly halve a sorted search space to locate
+                                an exact match efficiently.
+                            </p>
+
+                            <span class="algorithm-card-link">
+                                Explore algorithm <span aria-hidden="true">&#8594;</span>
+                            </span>
+                        </a>
+
+                        <a href="algorithms/hash-search.html" class="algorithm-card">
+                            <div class="algorithm-card-top">
+                                <span class="algorithm-number">03</span>
+                                <span class="algorithm-complexity">O(1)*</span>
+                            </div>
+
+                            <h3>Hash Search</h3>
+
+                            <p>
+                                Use a hash table to access stored movie titles
+                                through direct key lookups.
+                            </p>
+
+                            <span class="algorithm-card-link">
+                                Explore algorithm <span aria-hidden="true">&#8594;</span>
+                            </span>
+                        </a>
+
+                        <a href="algorithms/inverted-index.html" class="algorithm-card">
+                            <div class="algorithm-card-top">
+                                <span class="algorithm-number">04</span>
+                                <span class="algorithm-complexity">O(q)</span>
+                            </div>
+
+                            <h3>Inverted Index</h3>
+
+                            <p>
+                                Retrieve matching movies through a prebuilt
+                                index of terms and document postings.
+                            </p>
+
+                            <span class="algorithm-card-link">
+                                Explore algorithm <span aria-hidden="true">&#8594;</span>
+                            </span>
+                        </a>
+
+                    </div>
+                </div>
+
+
+                <!-- Ranking strategies -->
+                <div class="algorithm-group ranking-group">
+
+                    <div class="algorithm-group-heading">
+                        <div>
+                            <h3>Ranking & Selection</h3>
+                            <p>Two strategies for selecting the highest-scoring results.</p>
+                        </div>
+
+                        <span class="pill">2 Strategies</span>
+                    </div>
+
+                    <div class="algorithm-grid ranking-grid">
+
+                        <a href="algorithms/full-sorting.html" class="algorithm-card">
+                            <div class="algorithm-card-top">
+                                <span class="algorithm-number">05</span>
+                                <span class="algorithm-complexity">O(n log n)</span>
+                            </div>
+
+                            <h3>Full Sorting</h3>
+
+                            <p>
+                                Sort the entire collection of scored movies
+                                before selecting the top results.
+                            </p>
+
+                            <span class="algorithm-card-link">
+                                Explore strategy <span aria-hidden="true">&#8594;</span>
+                            </span>
+                        </a>
+
+                        <a href="algorithms/top-k-heap.html" class="algorithm-card">
+                            <div class="algorithm-card-top">
+                                <span class="algorithm-number">06</span>
+                                <span class="algorithm-complexity">O(n log k)</span>
+                            </div>
+
+                            <h3>Top-K Heap</h3>
+
+                            <p>
+                                Maintain a heap of the best candidates without
+                                sorting the entire collection.
+                            </p>
+
+                            <span class="algorithm-card-link">
+                                Explore strategy <span aria-hidden="true">&#8594;</span>
+                            </span>
+                        </a>
+
+                    </div>
+                </div>
+
+
+                <div class="algorithm-preview-cta">
+                    <a href="algorithms/index.html" class="btn btn-secondary">
+                        Explore All Algorithms
+                        <span aria-hidden="true">&#8594;</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Benchmark Preview -->
+        <section class="section benchmark-preview" id="benchmark-preview">
+            <div class="container">
+
+                <div class="benchmark-layout">
+
+                    <div class="benchmark-intro">
+                        <span class="eyebrow">PERFORMANCE & ANALYSIS</span>
+
+                        <h2>
+                            Beyond theory.
+                            <span class="text-gradient">Measured performance.</span>
+                        </h2>
+
+                        <p>
+                            Big-O notation tells part of the story. We put our
+                            implementations to the test, measuring execution time,
+                            memory usage, and performance across different input sizes.
+                        </p>
+
+                        <a href="algorithms/benchmarking.html" class="btn btn-primary">
+                            Explore Benchmark Results
+                            <span aria-hidden="true">&#8594;</span>
+                        </a>
+                    </div>
+
+
+                    <div class="benchmark-panel surface">
+
+                        <div class="benchmark-panel-header">
+                            <div>
+                                <span class="benchmark-label">RANKING COMPARISON</span>
+                                <h3>Full Sort vs. Top-K Heap</h3>
+                            </div>
+
+                            <span class="pill">100,000 Movies</span>
+                        </div>
+
+
+                        <div class="benchmark-stat-grid">
+
+                            <div class="benchmark-stat">
+                                <span class="benchmark-stat-label">Full Sort</span>
+                                <span class="benchmark-stat-value">1,953.9 <small>ms</small></span>
+                                <span class="benchmark-stat-description">
+                                    Complete sorting
+                                </span>
+                            </div>
+
+                            <div class="benchmark-stat benchmark-stat-highlight">
+                                <span class="benchmark-stat-label">Top-K Heap</span>
+                                <span class="benchmark-stat-value text-gradient">
+                                    1,780.1 <small>ms</small>
+                                </span>
+                                <span class="benchmark-stat-description">
+                                    Top 10 selection
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="benchmark-observation">
+                            <span class="benchmark-observation-indicator"></span>
+
+                            <p>
+                                In this benchmark, the Top-K Heap was approximately
+                                <strong>8.9% faster</strong> than full sorting.
+                            </p>
+                        </div>
+
+                        <div class="benchmark-footnote">
+                            Observed results from a 10-trial benchmark.
+                            Timings are hardware- and implementation-dependent.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Methodology -->
+        <section class="section methodology-section" id="methodology">
+            <div class="container">
+
+                <div class="section-header">
+                    <span class="eyebrow">HOW THE PROJECT WORKS</span>
+                    <h2>From dataset to <span class="text-gradient">experiment.</span></h2>
+                    <p>
+                        A structured approach to exploring algorithmic performance
+                        through a real-world collection of movie data.
+                    </p>
+                </div>
+
+
+                <div class="methodology-grid">
+
+                    <article class="methodology-card">
+                        <span class="methodology-step">01 / DATA</span>
+
+                        <h3>A movie dataset</h3>
+
+                        <p>
+                            A collection of 100,000 movies sourced from TMDB,
+                            spanning releases from 1970 through 2026.
+                        </p>
+
+                        <div class="methodology-detail">
+                            <span class="methodology-detail-dot"></span>
+                            <span>Year-balanced sample</span>
+                        </div>
+                    </article>
+
+
+                    <article class="methodology-card">
+                        <span class="methodology-step">02 / ALGORITHMS</span>
+
+                        <h3>Multiple approaches</h3>
+
+                        <p>
+                            Four search algorithms and two ranking strategies
+                            implemented and explored using the same project dataset.
+                        </p>
+
+                        <div class="methodology-detail">
+                            <span class="methodology-detail-dot"></span>
+                            <span>Comparative analysis</span>
+                        </div>
+                    </article>
+
+
+                    <article class="methodology-card">
+                        <span class="methodology-step">03 / EVALUATION</span>
+
+                        <h3>Measured performance</h3>
+
+                        <p>
+                            Repeated experiments examine execution time,
+                            memory usage, operation counts and scaling behavior.
+                        </p>
+
+                        <div class="methodology-detail">
+                            <span class="methodology-detail-dot"></span>
+                            <span>Experimental benchmarks</span>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <div class="dataset-note">
+                    <div class="dataset-note-icon">i</div>
+
+                    <p>
+                        <strong>About the dataset:</strong>
+                        This is a year-balanced, popularity-ranked sample of movies
+                        collected from TMDB, not an exhaustive catalogue of every
+                        movie released between 1970 and 2026. The search experience
+                        operates on the locally stored collection rather than
+                        performing live searches against TMDB.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Closing CTA -->
+        <section class="closing-cta-section">
+            <div class="container">
+
+                <div class="closing-cta">
+
+                    <div class="closing-cta-glow"></div>
+
+                    <div class="closing-cta-content">
+                        <span class="eyebrow">YOUR EXPLORATION STARTS HERE</span>
+
+                        <h2>
+                            Curious about the
+                            <span class="text-gradient">difference?</span>
+                        </h2>
+
+                        <p>
+                            Explore the algorithms, experiment with interactive
+                            demonstrations, and discover what the numbers reveal.
+                        </p>
+
+                        <div class="closing-cta-actions">
+                            <a href="algorithms/index.html" class="btn btn-primary">
+                                Enter Algorithm Explorer
+                                <span aria-hidden="true">&#8594;</span>
+                            </a>
+
+                            <a href="algorithms/benchmarking.html" class="btn btn-secondary">
+                                View Results
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-top">
+                <a
+                    href="https://github.com/faaria16/the-media-atlas"
+                    class="footer-github"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub Repository
+                </a>
+
+                <span class="footer-attribution">
+                    Movie data provided by TMDB.
+                </span>
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 The Media Atlas · CPS 3440 · Algorithm Engineering Portfolio Project
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- Main JavaScript -->
+    <script src="assets/js/main.js" defer></script>
+
+</body>
+</html>

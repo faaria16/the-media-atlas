@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Explore six searching and ranking algorithms through interactive demonstrations, implementation explanations and complexity analysis."
+    >
+
+    <meta name="theme-color" content="#100D14">
+
+    <title>Algorithm Explorer &#8212; The Media Atlas</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="../index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span>
+                <span class="wordmark-gradient">MEDIA</span>
+                <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../pages/search.html" class="nav-link">Search</a>
+                <a href="index.html" class="nav-link active">Algorithm Explorer</a>
+                <a href="../pages/about.html" class="nav-link">About</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- Page Hero -->
+        <section class="explorer-hero">
+            <div class="hero-glow"></div>
+
+            <div class="container explorer-hero-content">
+
+                <span class="eyebrow">THE ALGORITHM EXPLORER</span>
+
+                <h1>
+                    Understand how
+                    <span class="text-gradient">algorithms work.</span>
+                </h1>
+
+                <p>
+                    Go beyond Big-O notation. Explore how different algorithms
+                    search, retrieve, rank and select results through interactive
+                    demonstrations and implementation-level analysis.
+                </p>
+
+                <div class="explorer-hero-meta">
+                    <span>4 Search Algorithms</span>
+                    <span class="hero-meta-divider"></span>
+                    <span>2 Ranking Strategies</span>
+                    <span class="hero-meta-divider"></span>
+                    <span>Interactive Learning</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Search Algorithms -->
+        <section class="section explorer-section">
+            <div class="container">
+
+                <div class="section-header">
+                    <span class="eyebrow">01 / SEARCH</span>
+
+                    <h2>Finding the right <span class="text-gradient">movie.</span></h2>
+
+                    <p>
+                        Each search algorithm approaches retrieval differently.
+                        Compare their requirements, operations and performance.
+                    </p>
+                </div>
+
+
+                <div class="explorer-card-grid">
+
+                    <a href="linear-search.html" class="explorer-card">
+                        <div class="explorer-card-top">
+                            <span class="algorithm-number">01</span>
+                            <span class="algorithm-complexity">O(n)</span>
+                        </div>
+
+                        <h3>Linear Search</h3>
+
+                        <p>
+                            Sequentially examine movie records to find
+                            titles that match a partial query.
+                        </p>
+
+                        <div class="explorer-card-bottom">
+                            <span>Sequential retrieval</span>
+                            <span aria-hidden="true">&#8594;</span>
+                        </div>
+                    </a>
+
+
+                    <a href="binary-search.html" class="explorer-card">
+                        <div class="explorer-card-top">
+                            <span class="algorithm-number">02</span>
+                            <span class="algorithm-complexity">O(log n)</span>
+                        </div>
+
+                        <h3>Binary Search</h3>
+
+                        <p>
+                            Repeatedly divide a sorted search space
+                            to find an exact movie title.
+                        </p>
+
+                        <div class="explorer-card-bottom">
+                            <span>Divide and conquer</span>
+                            <span aria-hidden="true">&#8594;</span>
+                        </div>
+                    </a>
+
+
+                    <a href="hash-search.html" class="explorer-card">
+                        <div class="explorer-card-top">
+                            <span class="algorithm-number">03</span>
+                            <span class="algorithm-complexity">O(1)*</span>
+                        </div>
+
+                        <h3>Hash Search</h3>
+
+                        <p>
+                            Use a hash table to retrieve movie records
+                            through exact-title key lookups.
+                        </p>
+
+                        <div class="explorer-card-bottom">
+                            <span>Hash-based retrieval</span>
+                            <span aria-hidden="true">&#8594;</span>
+                        </div>
+                    </a>
+
+
+                    <a href="inverted-index.html" class="explorer-card">
+                        <div class="explorer-card-top">
+                            <span class="algorithm-number">04</span>
+                            <span class="algorithm-complexity">Variable</span>
+                        </div>
+
+                        <h3>Inverted Index</h3>
+
+                        <p>
+                            Search indexed terms and combine their
+                            document postings using AND or OR matching.
+                        </p>
+
+                        <div class="explorer-card-bottom">
+                            <span>Indexed retrieval</span>
+                            <span aria-hidden="true">&#8594;</span>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Ranking Strategies -->
+        <section class="section explorer-section ranking-explorer-section">
+            <div class="container">
+
+                <div class="section-header">
+                    <span class="eyebrow">02 / RANKING & SELECTION</span>
+
+                    <h2>Choosing the <span class="text-gradient">best results.</span></h2>
+
+                    <p>
+                        Finding matching movies is only part of the process.
+                        Ranking strategies determine how efficiently we select
+                        the highest-scoring results.
+                    </p>
+                </div>
+
+
+                <div class="explorer-card-grid ranking-explorer-grid">
+
+                    <a href="full-sorting.html" class="explorer-card">
+                        <div class="explorer-card-top">
+                            <span class="algorithm-number">05</span>
+                            <span class="algorithm-complexity">O(n log n)</span>
+                        </div>
+
+                        <h3>Full Sorting</h3>
+
+                        <p>
+                            Sort every scored movie before selecting
+                            the highest-ranked results.
+                        </p>
+
+                        <div class="explorer-card-bottom">
+                            <span>Complete ordering</span>
+                            <span aria-hidden="true">&#8594;</span>
+                        </div>
+                    </a>
+
+
+                    <a href="top-k-heap.html" class="explorer-card">
+                        <div class="explorer-card-top">
+                            <span class="algorithm-number">06</span>
+                            <span class="algorithm-complexity">O(n log k)</span>
+                        </div>
+
+                        <h3>Top-K Heap</h3>
+
+                        <p>
+                            Maintain only the best K candidates using
+                            a heap instead of fully sorting the collection.
+                        </p>
+
+                        <div class="explorer-card-bottom">
+                            <span>Efficient selection</span>
+                            <span aria-hidden="true">&#8594;</span>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Benchmarking Link -->
+        <section class="section explorer-results-section">
+            <div class="container">
+
+                <div class="explorer-results-panel">
+
+                    <div>
+                        <span class="eyebrow">03 / EXPERIMENTAL RESULTS</span>
+
+                        <h2>
+                            Theory meets
+                            <span class="text-gradient">reality.</span>
+                        </h2>
+
+                        <p>
+                            Explore benchmark results, compare observed
+                            performance against theoretical complexity,
+                            and examine how input size affects execution.
+                        </p>
+                    </div>
+
+                    <a href="benchmarking.html" class="btn btn-primary">
+                        View Benchmark Results
+                        <span aria-hidden="true">&#8594;</span>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-top">
+                <a
+                    href="https://github.com/faaria16/the-media-atlas"
+                    class="footer-github"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub Repository
+                </a>
+
+                <span class="footer-attribution">
+                    Movie data provided by TMDB.
+                </span>
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 The Media Atlas · CPS 3440 · Algorithm Engineering Portfolio Project
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="../assets/js/main.js" defer></script>
+
+</body>
+</html>

@@ -4,12 +4,18 @@
 
 const searchInput = document.getElementById("searchInput");
 const searchButton = document.getElementById("searchButton");
+const clearSearchButton = document.getElementById("clearSearchButton");
 const algorithmSelect = document.getElementById("algorithmSelect");
+const algorithmDropdown = document.getElementById("algorithmDropdown");
+const algorithmDropdownTrigger = document.getElementById("algorithmDropdownTrigger");
+const algorithmDropdownMenu = document.getElementById("algorithmDropdownMenu");
+const selectedAlgorithmName = document.getElementById("selectedAlgorithmName");
+const selectedAlgorithmComplexity = document.getElementById("selectedAlgorithmComplexity");
+const algorithmOptions = document.querySelectorAll(".algorithm-option");
 const matchModeSelect = document.getElementById("matchModeSelect");
 const matchModeGroup = document.getElementById("matchModeGroup");
 const resultsContainer = document.getElementById("resultsContainer");
 const resultsTitle = document.getElementById("resultsTitle");
-
 const matchCount = document.getElementById("matchCount");
 const algorithmStat = document.getElementById("algorithmStat");
 const operationsCount = document.getElementById("operationsCount");
@@ -18,18 +24,100 @@ const displayDetail = document.getElementById("displayDetail");
 
 
 // ----------------------------------------
+// CUSTOM ALGORITHM DROPDOWN
+// ----------------------------------------
+
+function closeAlgorithmDropdown() {
+    algorithmDropdownMenu.hidden = true;
+    algorithmDropdownTrigger.setAttribute("aria-expanded", "false");
+}
+
+algorithmDropdownTrigger.addEventListener("click", () => {
+    const isOpen = !algorithmDropdownMenu.hidden;
+
+    algorithmDropdownMenu.hidden = isOpen;
+    algorithmDropdownTrigger.setAttribute("aria-expanded", String(!isOpen));
+});
+
+algorithmOptions.forEach(option => {
+    option.addEventListener("click", () => {
+        const algorithm = option.dataset.algorithm;
+
+        const algorithmDetails = {
+            inverted_index: { name: "Inverted Index", complexity: "O(P)" },
+            linear: { name: "Linear Search", complexity: "O(N)" },
+            binary: { name: "Binary Search", complexity: "O(log N)" },
+            hash: { name: "Hash Search", complexity: "O(1) avg." }
+        };
+
+        algorithmSelect.value = algorithm;
+
+        selectedAlgorithmName.textContent =
+            algorithmDetails[algorithm].name;
+
+        selectedAlgorithmComplexity.textContent =
+            algorithmDetails[algorithm].complexity;
+
+        algorithmOptions.forEach(item => {
+            const isActive = item === option;
+            item.classList.toggle("active", isActive);
+            item.setAttribute("aria-pressed", String(isActive));
+        });
+
+        closeAlgorithmDropdown();
+        toggleMatchMode();
+    });
+});
+
+document.addEventListener("click", event => {
+    if (!algorithmDropdown.contains(event.target)) {
+        closeAlgorithmDropdown();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeAlgorithmDropdown();
+    }
+});
+
+
+// ----------------------------------------
 // TOGGLE OR/AND OPTION
 // ----------------------------------------
 
-function toggleMatchMode() {
-    matchModeGroup.style.display =
-        algorithmSelect.value === "inverted_index" ? "flex" : "none";
+const matchModeButtons = document.querySelectorAll(
+    ".match-mode-toggle button"
+);
+
+function setMatchMode(mode) {
+    matchModeSelect.value = mode;
+
+    matchModeButtons.forEach(button => {
+        const isActive = button.dataset.mode === mode;
+
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+    });
 }
 
-algorithmSelect.addEventListener("change", toggleMatchMode);
+matchModeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        setMatchMode(button.dataset.mode);
+    });
+});
+
+function toggleMatchMode() {
+    const isInvertedIndex = algorithmSelect.value === "inverted_index";
+
+    matchModeGroup.style.display = isInvertedIndex ? "flex" : "none";
+
+    if (!isInvertedIndex) {
+        setMatchMode("OR");
+    }
+}
 
 toggleMatchMode();
-
 
 // ----------------------------------------
 // SEARCH MOVIES
@@ -40,6 +128,13 @@ async function searchMovies() {
     const query = searchInput.value.trim();
 
     if (!query) {
+        resultsTitle.textContent = "";
+        matchCount.textContent = "0";
+        algorithmStat.textContent = "-";
+        operationsCount.textContent = "0";
+        displayCount.textContent = "0";
+        displayDetail.textContent = "";
+
         resultsContainer.innerHTML = `
             <div class="message error-message">
                 Please enter a movie title or keyword.
@@ -159,13 +254,13 @@ function displayResults(data) {
 
     const sortOptions = [
         { value: "relevance", label: "Relevance" },
-        { value: "rating_desc", label: "Rating – Highest" },
-        { value: "rating_asc", label: "Rating – Lowest" },
-        { value: "popularity_desc", label: "Popularity – Highest" },
-        { value: "title_asc", label: "Title – A to Z" },
-        { value: "title_desc", label: "Title – Z to A" },
-        { value: "year_desc", label: "Release Year – Newest" },
-        { value: "year_asc", label: "Release Year – Oldest" }
+        { value: "rating_desc", label: "Rating - Highest" },
+        { value: "rating_asc", label: "Rating - Lowest" },
+        { value: "popularity_desc", label: "Popularity - Highest" },
+        { value: "title_asc", label: "Title - A to Z" },
+        { value: "title_desc", label: "Title - Z to A" },
+        { value: "year_desc", label: "Release Year - Newest" },
+        { value: "year_asc", label: "Release Year - Oldest" }
     ];
 
     sortOptions.forEach(option => {
@@ -217,7 +312,7 @@ function displayResults(data) {
             ? movie.release_date.substring(0, 4)
             : "Unknown year";
 
-        meta.textContent = `${year} • ★ ${movie.vote_average ?? "N/A"}`;
+        meta.textContent = `${year} \u2022 \u2605 ${movie.vote_average ?? "N/A"}`;
 
         movieInfo.appendChild(title);
         movieInfo.appendChild(meta);
@@ -225,7 +320,7 @@ function displayResults(data) {
         if (score !== undefined) {
             const scoreElement = document.createElement("div");
             scoreElement.className = "movie-score";
-            scoreElement.textContent = `Relevance Score: ${score.toFixed(4)}`;
+            scoreElement.textContent = `Relevance: ${(score * 100).toFixed(2)}%`;
             movieInfo.appendChild(scoreElement);
         }
 
@@ -268,7 +363,7 @@ function displayResults(data) {
             const spotlightMeta = document.createElement("p");
             spotlightMeta.className = "spotlight-meta";
             spotlightMeta.textContent =
-                `${year} • ★ ${movie.vote_average ?? "N/A"}`;
+                `${year} \u2022 \u2605 ${movie.vote_average ?? "N/A"}`;
 
             const spotlightSynopsisHeading = document.createElement("h3");
             spotlightSynopsisHeading.textContent = "Synopsis";
@@ -285,7 +380,7 @@ function displayResults(data) {
                 const spotlightScore = document.createElement("p");
                 spotlightScore.className = "spotlight-score";
                 spotlightScore.textContent =
-                    `Relevance Score: ${score.toFixed(4)}`;
+                    `Relevance: ${(score * 100).toFixed(2)}%`;
                 spotlightContent.appendChild(spotlightScore);
             }
 
@@ -413,6 +508,22 @@ function escapeHTML(value) {
     });
 }
 
+// ----------------------------------------
+// CLEAR SEARCH INPUT
+// ----------------------------------------
+
+function updateClearSearchButton() {
+    clearSearchButton.hidden = searchInput.value.length === 0;
+}
+
+searchInput.addEventListener("input", updateClearSearchButton);
+updateClearSearchButton();
+
+clearSearchButton.addEventListener("click", () => {
+    searchInput.value = "";
+    updateClearSearchButton();
+    searchInput.focus();
+});
 
 // ----------------------------------------
 // EVENT LISTENERS

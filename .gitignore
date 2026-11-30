@@ -240,3 +240,5 @@ src/preprocessing/clean_large_dataset.py
 
 # Temporary TMDB connection diagnostic
 test_tmdb_connection.py
+
+docs/assets/css/*.backup.css

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Hash Search and how hash tables enable fast exact-title movie lookups.">
+    <title>Hash Search | The Media Atlas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../assets/js/main.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span> <span class="wordmark-gradient">MEDIA</span> <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../pages/search.html">Search</a>
+                <a href="index.html" class="active">Algorithm Explorer</a>
+                <a href="../pages/about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="algorithm-detail-hero">
+            <div class="container">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <a href="index.html">Algorithm Explorer</a>
+                    <span>/</span>
+                    <span>Hash Search</span>
+                </div>
+
+                <span class="section-eyebrow">SEARCH ALGORITHM 03</span>
+                <h1>Hash <span class="gradient-text">Search</span></h1>
+                <p class="algorithm-hero-description">
+                    Locate exact movie titles through a hash table that maps
+                    each title to its corresponding movie record.
+                </p>
+
+                <div class="algorithm-facts">
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Best Case</span>
+                        <strong>O(1)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Average Case</span>
+                        <strong>O(1)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Worst Case</span>
+                        <strong>O(n)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Space</span>
+                        <strong>O(n)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section algorithm-content-section">
+            <div class="container algorithm-content">
+                <article class="algorithm-article">
+
+                <!-- Overview -->
+                <section class="article-section" id="overview">
+                    <span class="section-eyebrow">01 / OVERVIEW</span>
+                    <h2>How does it work?</h2>
+
+                    <p>
+                        Hash Search uses a hash table to locate a movie
+                        through its title. Instead of scanning every movie
+                        or repeatedly dividing a sorted collection, it uses
+                        a key to access the corresponding record.
+                    </p>
+
+                    <p>
+                        A hash function determines where a title is stored
+                        in the table. When another query uses the same
+                        normalized title, the table can retrieve its
+                        associated movie directly, on average.
+                    </p>
+
+                    <div class="article-callout">
+                        <strong>In The Media Atlas</strong>
+                        <p>
+                            Our Hash Search implementation performs
+                            exact-title lookup using a prebuilt hash table.
+                            The table is constructed once and reused across
+                            subsequent searches.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Visualization -->
+                <section class="algorithm-demo-section" id="visualization">
+                    <div class="article-section-heading">
+                        <span class="section-eyebrow">02 / VISUALIZATION</span>
+                        <h2>See it in action.</h2>
+                        <p>
+                            A hash function converts a movie title into a
+                            location in a hash table. The algorithm uses that
+                            location to retrieve the corresponding record.
+                        </p>
+                    </div>
+
+                    <div class="demo-panel" id="hash-search-demo">
+
+                        <div class="demo-panel-header">
+                            <div>
+                                <span class="demo-label">INTERACTIVE DEMONSTRATION</span>
+                                <h3>Looking Up a Movie</h3>
+                            </div>
+                            <span class="pill">Hash table</span>
+                        </div>
+
+                        <p class="demo-instruction">
+                            Enter an exact movie title to look it up in the hash table.
+                        </p>
+
+                        <div class="demo-controls">
+                            <input
+                                type="text"
+                                data-search-input
+                                placeholder="Try Inception..."
+                                aria-label="Exact movie title to look up"
+                            >
+                            <button type="button" data-start>Look Up</button>
+                            <button type="button" data-reset>Reset</button>
+                        </div>
+
+                        <div class="demo-status" data-status aria-live="polite">
+                            Enter an exact movie title and select Look Up.
+                        </div>
+
+                        <div class="hash-table-visual" data-items aria-live="polite"></div>
+
+                        <p class="demo-disclaimer">
+                            Educational demonstration using a small sample hash table.
+                            Independent of the live movie-search backend.
+                        </p>
+
+                    </div>
+                </section>
+
+                <section class="article-section" id="implementation">
+                    <span class="section-eyebrow">03 / IMPLEMENTATION</span>
+                    <h2>Our Implementation</h2>
+                    <p>
+                        A hash table stores key-value pairs. In this project,
+                        a normalized movie title acts as the key, while the
+                        corresponding movie record is the value.
+                    </p>
+
+                    <ol class="explanation-list">
+                        <li>
+                            <strong>Prepare the data.</strong>
+                            Build a hash table from the movie collection,
+                            using normalized exact titles as keys.
+                        </li>
+                        <li>
+                            <strong>Normalize the query.</strong>
+                            Apply the same title normalization used when
+                            constructing the table.
+                        </li>
+                        <li>
+                            <strong>Calculate the hash.</strong>
+                            The hash function determines where the key
+                            should be stored or looked up.
+                        </li>
+                        <li>
+                            <strong>Retrieve the record.</strong>
+                            The table returns the movie associated with
+                            the key, if it exists.
+                        </li>
+                    </ol>
+
+                    <p>
+                        Unlike Binary Search, Hash Search does not require
+                        movie titles to be alphabetically sorted. However,
+                        the hash table must be constructed before it can
+                        serve queries.
+                    </p>
+                </section>
+
+                <section class="article-section" id="pseudocode">
+                    <span class="section-eyebrow">04 / PSEUDOCODE</span>
+                    <h2>Algorithm Pseudocode</h2>
+                    <p>
+                        The following pseudocode separates hash table
+                        construction from the lookup operation.
+                    </p>
+
+                    <pre class="pseudocode"><code>BUILD-HASH-TABLE(movies):
+    table = empty hash table
+
+    for each movie in movies:
+        key = normalize(movie.title)
+        table[key] = movie
+
+    return table
+
+
+HASH-SEARCH(table, target):
+    key = normalize(target)
+
+    if key exists in table:
+        return table[key]
+
+    return NOT_FOUND</code></pre>
+                </section>
+
+                <section class="article-section" id="complexity">
+                    <span class="section-eyebrow">05 / COMPLEXITY ANALYSIS</span>
+                    <h2>Time & Space Complexity</h2>
+                    <p>
+                        Hash tables provide constant-time average-case
+                        lookup under suitable hashing and collision
+                        distribution assumptions. Their worst-case
+                        performance can be linear.
+                    </p>
+
+                    <div class="complexity-table-wrapper">
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Case</th>
+                                    <th>Time Complexity</th>
+                                    <th>Explanation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Best</td>
+                                    <td><code>O(1)</code></td>
+                                    <td>The key is found directly without a collision.</td>
+                                </tr>
+                                <tr>
+                                    <td>Average</td>
+                                    <td><code>O(1)</code></td>
+                                    <td>Keys are distributed effectively across the table.</td>
+                                </tr>
+                                <tr>
+                                    <td>Worst</td>
+                                    <td><code>O(n)</code></td>
+                                    <td>Severe collisions can require examining many entries.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="complexity-notes">
+                        <div>
+                            <h3>Auxiliary Space</h3>
+                            <p>
+                                O(n) for the hash table because it stores
+                                an entry for each indexed movie.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Preprocessing Cost</h3>
+                            <p>
+                                Building the table takes O(n) expected time
+                                and O(n) space. This cost is separate from
+                                an individual lookup and is reused across
+                                subsequent queries.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="article-section" id="correctness">
+                    <span class="section-eyebrow">06 / CORRECTNESS</span>
+                    <h2>Why It Works</h2>
+                    <p>
+                        A hash table associates each normalized key with
+                        its corresponding stored value. A correct lookup
+                        applies the same normalization and key semantics
+                        used during construction.
+                    </p>
+                    <ul class="content-list">
+                        <li>
+                            <strong>Construction:</strong> Every indexed
+                            movie is stored under its normalized title key.
+                        </li>
+                        <li>
+                            <strong>Lookup:</strong> The query is normalized
+                            using the same rule, so an exact matching key
+                            addresses the corresponding entry.
+                        </li>
+                        <li>
+                            <strong>Termination:</strong> The lookup returns
+                            the associated record if the key exists, or
+                            reports that it is absent.
+                        </li>
+                    </ul>
+                    <p>
+                        Hash collisions do not imply equal keys. A hash
+                        table must still distinguish keys that map to the
+                        same internal location.
+                    </p>
+                </section>
+
+                <section class="article-section" id="evaluation">
+                    <span class="section-eyebrow">07 / EVALUATION</span>
+                    <h2>Evaluation</h2>
+
+                    <div class="pros-cons-grid">
+                        <div class="pros-card pros-cons-card">
+                            <h3>Advantages</h3>
+                            <ul>
+                                <li>Very fast average-case exact-title lookup.</li>
+                                <li>Does not require alphabetically sorted data.</li>
+                                <li>Useful when the same collection is queried repeatedly.</li>
+                            </ul>
+                        </div>
+
+                        <div class="cons-card pros-cons-card">
+                            <h3>Limitations</h3>
+                            <ul>
+                                <li>Requires additional memory for the hash table.</li>
+                                <li>Collisions can degrade lookup performance.</li>
+                                <li>Supports exact-title lookup, not partial-title matching.</li>
+                                <li>Table construction adds preprocessing cost.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-note">
+                        <strong>Benchmarking note</strong>
+                        <p>
+                            The hash table is built before queries are
+                            executed and reused across searches. Lookup
+                            measurements should therefore be interpreted
+                            separately from the one-time preprocessing cost.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Experimental Results -->
+                <section class="article-section" id="experimental-results">
+                    <span class="section-eyebrow">08 / EXPERIMENTAL RESULTS</span>
+                    <h2>From Theory to Observation</h2>
+
+                    <p>
+                        Our experiments evaluate searching algorithms across
+                        different input sizes. Hash Search uses a prebuilt hash
+                        table, so its lookup performance should be considered
+                        separately from the one-time cost of constructing the table.
+                    </p>
+
+                    <p>
+                        The measured results and benchmarking methodology
+                        are presented on our dedicated benchmarking page.
+                    </p>
+
+                    <a href="benchmarking.html" class="article-inline-link">
+                        Explore the complete benchmark analysis
+                        <span aria-hidden="true">&#8594;</span>
+                    </a>
+                </section>
+
+                <div class="algorithm-page-navigation">
+                    <a href="binary-search.html" class="algorithm-nav-link">
+                        <span>Previous algorithm</span>
+                        <strong>&#8592; Binary Search</strong>
+                    </a>
+                    <a href="inverted-index.html" class="algorithm-nav-link next">
+                        <span>Next algorithm</span>
+                        <strong>Inverted Index &#8594;</strong>
+                    </a>
+                </div>
+
+            </article>
+
+            <aside class="algorithm-sidebar">
+
+                <div class="sidebar-panel">
+                    <span class="sidebar-heading">ON THIS PAGE</span>
+                    <nav class="sidebar-nav" aria-label="Page sections">
+                        <a href="#overview">Overview</a>
+                        <a href="#visualization">Visualization</a>
+                        <a href="#implementation">Implementation</a>
+                        <a href="#pseudocode">Pseudocode</a>
+                        <a href="#complexity">Complexity Analysis</a>
+                        <a href="#correctness">Correctness</a>
+                        <a href="#evaluation">Evaluation</a>
+                        <a href="#experimental-results">Experimental Results</a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-panel sidebar-next">
+                    <span class="sidebar-heading">UP NEXT</span>
+                    <h3>Inverted Index</h3>
+                    <p>
+                        Explore how a token index retrieves movies
+                        using words from titles and overviews.
+                    </p>
+                    <a href="inverted-index.html">
+                        Next algorithm &#8594;
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a href="https://github.com/faaria16/the-media-atlas" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository
+                </a>
+                <span>Movie data provided by TMDB.</span>
+            </div>
+            <div class="footer-bottom">
+                Â© 2026 The Media Atlas Â· CPS 3440 Â· Algorithm Engineering Portfolio Project
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

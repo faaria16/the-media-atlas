@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about The Media Atlas, its movie dataset, algorithmic approach, architecture, and technologies.">
+    <title>About | The Media Atlas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../assets/js/main.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+
+<body class="about-page">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span> <span class="wordmark-gradient">MEDIA</span> <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="search.html">Search</a>
+                <a href="../algorithms/index.html">Algorithm Explorer</a>
+                <a href="about.html" class="active">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="algorithm-detail-hero">
+            <div class="container">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <span>About</span>
+                </div>
+
+                <span class="section-eyebrow">ABOUT THE PROJECT</span>
+                <h1>Understanding the <span class="gradient-text">Algorithms</span> Behind Movie Search.</h1>
+                <p class="algorithm-hero-description">
+                    The Media Atlas is an interactive algorithm engineering
+                    project that explores how different searching and
+                    ranking strategies work, how they compare, and why
+                    their computational costs matter.
+                </p>
+            </div>
+        </section>
+
+        <div class="container algorithm-content">
+            <article class="algorithm-article">
+
+                <section class="article-section" id="problem">
+                    <span class="section-eyebrow">01 / THE PROBLEM</span>
+                    <h2>Why Study Movie Search?</h2>
+
+                    <p>
+                        Movie databases can contain large collections of
+                        records. Finding relevant titles efficiently
+                        becomes an important computational problem as
+                        the size of a collection increases.
+                    </p>
+
+                    <p>
+                        Different algorithms approach this task in
+                        different ways. Some examine records one by one,
+                        while others rely on sorted data, hash tables,
+                        or precomputed indexes. Once matching movies
+                        have been found, ranking strategies determine
+                        which results should appear first.
+                    </p>
+
+                    <p>
+                        The central question behind this project is:
+                        how do algorithmic design choices affect the
+                        efficiency of searching and ranking movies?
+                    </p>
+                </section>
+
+                <section class="article-section" id="solution">
+                    <span class="section-eyebrow">02 / OUR SOLUTION</span>
+                    <h2>One Collection. Multiple Approaches.</h2>
+
+                    <p>
+                        The Media Atlas provides a movie-search
+                        application backed by a local dataset and
+                        a separate educational portfolio.
+                    </p>
+
+                    <div class="methodology-grid">
+                        <div class="methodology-card">
+                            <span class="methodology-number">01</span>
+                            <h3>Search</h3>
+                            <p>
+                                Explore four search approaches:
+                                Linear Search, Binary Search,
+                                Hash Search, and Inverted Index.
+                            </p>
+                        </div>
+
+                        <div class="methodology-card">
+                            <span class="methodology-number">02</span>
+                            <h3>Rank</h3>
+                            <p>
+                                Compare Full Sorting and Top-K Heap
+                                for selecting and ordering the
+                                highest-scoring movie results.
+                            </p>
+                        </div>
+
+                        <div class="methodology-card">
+                            <span class="methodology-number">03</span>
+                            <h3>Benchmark</h3>
+                            <p>
+                                Benchmark the ranking approaches using execution-time
+                                and Python-tracked memory measurements, then compare
+                                theoretical and observed performance.
+                            </p>
+                        </div>
+
+                        <div class="methodology-card">
+                            <span class="methodology-number">04</span>
+                            <h3>Understand</h3>
+                            <p>
+                                Study pseudocode, complexity,
+                                correctness, limitations, and
+                                interactive educational examples.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="article-section" id="dataset">
+                    <span class="section-eyebrow">03 / THE DATASET</span>
+                    <h2>100,000 Movies</h2>
+
+                    <p>
+                        The project uses a locally stored collection
+                        of 100,000 movies sourced from The Movie
+                        Database (TMDB). The collection covers
+                        release dates from January 1, 1970 through
+                        November 30, 2026.
+                    </p>
+
+                    <div class="benchmark-highlight-grid">
+                        <div class="benchmark-highlight">
+                            <span class="benchmark-highlight-label">Collection Size</span>
+                            <strong>100,000</strong>
+                            <span>Movie records</span>
+                        </div>
+
+                        <div class="benchmark-highlight">
+                            <span class="benchmark-highlight-label">Year Coverage</span>
+                            <strong>57</strong>
+                            <span>Calendar years</span>
+                        </div>
+
+                        <div class="benchmark-highlight">
+                            <span class="benchmark-highlight-label">Data Source</span>
+                            <strong>TMDB</strong>
+                            <span>The Movie Database</span>
+                        </div>
+                    </div>
+
+                    <h3>How the collection was assembled</h3>
+
+                    <p>
+                        Movies were collected using TMDB's Discover
+                        endpoint, selecting popularity-ranked results
+                        across the covered release years. The collection
+                        was designed to provide a year-balanced sample,
+                        with approximately 1,754&ndash;1,755 movies
+                        represented per year.
+                    </p>
+
+                    <p>
+                        The collection is a sample of TMDB movie data,
+                        not an exhaustive copy of its entire database.
+                        It is stored locally so that searches and
+                        experiments can be conducted against a
+                        consistent dataset.
+                    </p>
+
+                    <h3>Data preparation</h3>
+
+                    <p>
+                        The collection was cleaned and processed
+                        before being used by the application.
+                        The resulting records provide information
+                        such as movie titles, release dates,
+                        overviews, ratings, and popularity where
+                        available.
+                    </p>
+
+                    <div class="benchmark-note">
+                        <strong>Data attribution</strong>
+                        <p>
+                            This project uses movie metadata supplied
+                            by The Movie Database (TMDB). It is an
+                            academic project and is not endorsed or
+                            certified by TMDB.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="article-section" id="algorithms">
+                    <span class="section-eyebrow">04 / ALGORITHMS</span>
+                    <h2>The Algorithms We Explore</h2>
+
+                    <h3>Searching algorithms</h3>
+
+                    <div class="algorithm-link-list">
+                        <a href="../algorithms/linear-search.html">
+                            <strong>Linear Search</strong>
+                            <span>Sequential partial-title matching</span>
+                            <span>&#8594;</span>
+                        </a>
+
+                        <a href="../algorithms/binary-search.html">
+                            <strong>Binary Search</strong>
+                            <span>Exact-title lookup on sorted data</span>
+                            <span>&#8594;</span>
+                        </a>
+
+                        <a href="../algorithms/hash-search.html">
+                            <strong>Hash Search</strong>
+                            <span>Exact-title lookup using a hash table</span>
+                            <span>&#8594;</span>
+                        </a>
+
+                        <a href="../algorithms/inverted-index.html">
+                            <strong>Inverted Index</strong>
+                            <span>Token-based search over indexed text</span>
+                            <span>&#8594;</span>
+                        </a>
+                    </div>
+
+                    <h3>Ranking strategies</h3>
+
+                    <div class="algorithm-link-list">
+                        <a href="../algorithms/full-sorting.html">
+                            <strong>Full Sorting</strong>
+                            <span>Score and sort the complete result collection</span>
+                            <span>&#8594;</span>
+                        </a>
+
+                        <a href="../algorithms/top-k-heap.html">
+                            <strong>Top-K Heap</strong>
+                            <span>Maintain only the highest-scoring k candidates</span>
+                            <span>&#8594;</span>
+                        </a>
+                    </div>
+
+                    <p>
+                        Each algorithm has its own implementation,
+                        theoretical analysis, and educational
+                        explanation in the Algorithm Explorer.
+                    </p>
+                </section>
+
+                <section class="article-section" id="ranking">
+                    <span class="section-eyebrow">05 / RANKING MODEL</span>
+                    <h2>How Movies Are Ranked</h2>
+
+                    <p>
+                        Search results are ranked using a weighted
+                        scoring formula combining textual relevance,
+                        user rating, and popularity.
+                    </p>
+
+                    <div class="ranking-formula">
+                        <span class="formula-label">RANKING SCORE</span>
+                        <strong>
+                            0.60 &times; Relevance + 0.25 &times; Rating + 0.15 &times; Popularity
+                        </strong>
+                    </div>
+
+                    <div class="methodology-grid">
+                        <div class="methodology-card">
+                            <span class="methodology-number">60%</span>
+                            <h3>Search Relevance</h3>
+                            <p>
+                                Measures how closely the movie's title
+                                and overview match the search query.
+                                Title matches receive greater weight.
+                            </p>
+                        </div>
+
+                        <div class="methodology-card">
+                            <span class="methodology-number">25%</span>
+                            <h3>User Rating</h3>
+                            <p>
+                                Uses the movie's TMDB rating,
+                                normalized to a value between
+                                zero and one.
+                            </p>
+                        </div>
+
+                        <div class="methodology-card">
+                            <span class="methodology-number">15%</span>
+                            <h3>Popularity</h3>
+                            <p>
+                                Uses TMDB popularity normalized
+                                against the maximum popularity
+                                value in the collection.
+                            </p>
+                        </div>
+                    </div>
+
+                    <p>
+                        The weights are heuristic choices for this
+                        project rather than empirically validated
+                        measures of user preference. A ranking
+                        score is a search-ranking value, not the
+                        movie's actual user rating.
+                    </p>
+                </section>
+
+                <section class="article-section" id="architecture">
+                    <span class="section-eyebrow">06 / ARCHITECTURE</span>
+                    <h2>How the Project Is Structured</h2>
+
+                    <p>
+                        The project separates the interactive movie
+                        search application from its educational
+                        portfolio. The portfolio is a static website
+                        hosted on GitHub Pages, while the search
+                        application runs locally through a Python
+                        Flask backend. The Flask server must be
+                        started on the user's computer before the
+                        search application can be opened.
+                    </p>
+                    <div class="architecture-flow">
+                        <div class="architecture-node">
+                            <span>01</span>
+                            <strong>Movie Dataset</strong>
+                            <p>Locally stored movie records</p>
+                        </div>
+
+                        <div class="architecture-connector">&#8595;</div>
+
+                        <div class="architecture-node">
+                            <span>02</span>
+                            <strong>Flask Backend</strong>
+                            <p>Loads data and prepares search structures</p>
+                        </div>
+
+                        <div class="architecture-connector">&#8595;</div>
+
+                        <div class="architecture-node">
+                            <span>03</span>
+                            <strong>Search & Ranking</strong>
+                            <p>Executes the selected algorithms</p>
+                        </div>
+
+                        <div class="architecture-connector">&#8595;</div>
+
+                        <div class="architecture-node">
+                            <span>04</span>
+                            <strong>Movie Results</strong>
+                            <p>Returns matching movies with ranking scores</p>
+                        </div>
+                    </div>
+
+                    <p>
+                        The portfolio is a separate static website
+                        containing algorithm explanations,
+                        educational visualizations, and benchmark
+                        results. Its educational demonstrations
+                        illustrate algorithm concepts and do not
+                        execute searches against the live Flask
+                        backend.
+                    </p>
+                </section>
+
+                <section class="article-section" id="technologies">
+                    <span class="section-eyebrow">07 / TECHNOLOGIES</span>
+                    <h2>Built With</h2>
+
+                    <div class="technology-grid">
+                        <div class="technology-card">
+                            <strong>Python</strong>
+                            <span>Algorithm implementations and data processing</span>
+                        </div>
+
+                        <div class="technology-card">
+                            <strong>Flask</strong>
+                            <span>Local web application backend</span>
+                        </div>
+
+                        <div class="technology-card">
+                            <strong>HTML</strong>
+                            <span>Website structure and content</span>
+                        </div>
+
+                        <div class="technology-card">
+                            <strong>CSS</strong>
+                            <span>Layout, styling, and responsive design</span>
+                        </div>
+
+                        <div class="technology-card">
+                            <strong>JavaScript</strong>
+                            <span>Frontend interactions and educational demos</span>
+                        </div>
+
+                        <div class="technology-card">
+                            <strong>TMDB API</strong>
+                            <span>Source of movie metadata</span>
+                        </div>
+
+                        <div class="technology-card">
+                            <strong>Git & GitHub</strong>
+                            <span>Version control and project hosting</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="article-section" id="resources">
+                    <span class="section-eyebrow">08 / EXPLORE FURTHER</span>
+                    <h2>Project Resources</h2>
+
+                    <div class="resource-link-list">
+                        <a href="../algorithms/index.html">
+                            <strong>Algorithm Explorer</strong>
+                            <span>Explore all six algorithms and strategies &#8594;</span>
+                        </a>
+
+                        <a href="../algorithms/benchmarking.html">
+                            <strong>Results & Benchmarking</strong>
+                            <span>Review experimental measurements and analysis &#8594;</span>
+                        </a>
+
+                        <a href="search.html">
+                            <strong>Movie Search Application</strong>
+                            <span>View launch instructions and open the local application &#8594;</span>
+                        </a>
+
+                        <a href="https://www.themoviedb.org/"
+                           target="_blank" rel="noopener noreferrer">
+                            <strong>The Movie Database</strong>
+                            <span>Visit the movie metadata source &#8594;</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="article-section" id="team">
+                    <span class="section-eyebrow">09 / PROJECT INFORMATION</span>
+                    <h2>Academic Project</h2>
+
+                    <p>
+                        The Media Atlas was developed as an
+                        Algorithm Engineering project for
+                        CPS 3440. It brings together algorithm
+                        implementation, complexity analysis,
+                        experimental benchmarking, and an
+                        interactive software application.
+                    </p>
+
+                    <div class="project-information">
+                        <div>
+                            <span>Course</span>
+                            <strong>CPS 3440 | Algorithm Engineering</strong>
+                        </div>
+
+                        <div>
+                            <span>Project</span>
+                            <strong>The Media Atlas</strong>
+                        </div>
+
+                        <div>
+                            <span>Academic Year</span>
+                            <strong>2026</strong>
+                        </div>
+                    </div>
+                </section>
+
+            </article>
+
+            <aside class="algorithm-sidebar">
+
+                <div class="sidebar-panel">
+                    <span class="sidebar-heading">ON THIS PAGE</span>
+                    <nav class="sidebar-nav" aria-label="Page sections">
+                        <a href="#problem">The Problem</a>
+                        <a href="#solution">Our Solution</a>
+                        <a href="#dataset">The Dataset</a>
+                        <a href="#algorithms">Algorithms</a>
+                        <a href="#ranking">Ranking Model</a>
+                        <a href="#architecture">Architecture</a>
+                        <a href="#technologies">Technologies</a>
+                        <a href="#resources">Resources</a>
+                        <a href="#team">Project Information</a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-panel sidebar-next">
+                    <span class="sidebar-heading">EXPLORE THE PROJECT</span>
+                    <h3>Algorithm Explorer</h3>
+                    <p>
+                        Explore the six algorithms, interactive demonstrations,
+                        complexity analysis, and experimental results.
+                    </p>
+                    <a href="../algorithms/index.html">
+                        Explore algorithms &#8594;
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a href="https://github.com/faaria16/the-media-atlas" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository
+                </a>
+                <span>Movie data provided by TMDB.</span>
+            </div>
+            <div class="footer-bottom">
+                &#169; 2026 The Media Atlas &#183; CPS 3440 &#183; Algorithm Engineering Portfolio Project
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

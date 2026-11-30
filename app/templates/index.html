@@ -1,136 +1,186 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>The Media Atlas</title>
+{% extends "base.html" %}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+{% block title %}Search Movies | The Media Atlas{% endblock %}
 
-    <!-- HEADER -->
-    <header>
-        <div class="container header-content">
-            <div class="logo">MEDIA <span>ATLAS</span></div>
-            <div class="header-label">Movie Discovery Engine</div>
-        </div>
-    </header>
+{% block content %}
 
+<section class="hero">
+    <div class="container">
+        <span class="eyebrow">AN INTERACTIVE ANALYSIS OF ALGORITHMS PROJECT</span>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <h1>Find your next <span>favorite film.</span></h1>
+        <h1>
+            Explore the Algorithms<br>
+            <span>Behind Movie Search.</span>
+        </h1>
 
         <p>
-            Explore movies through intelligent search algorithms
-            and discover films tailored to your query.
+            An interactive examination of search algorithms,
+            demonstrated through a collection of 100,000 movies.
         </p>
-    </section>
+    </div>
+</section>
+
+<section class="search-section container">
 
 
-    <!-- SEARCH SECTION -->
-    <section class="search-section">
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search movies..."
+            autocomplete="off"
+            aria-label="Search movies"
+        >
 
-        <div class="search-box">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search movies..."
-                autocomplete="off"
-            >
+        <button
+            type="button"
+            id="clearSearchButton"
+            class="clear-search-button"
+            aria-label="Clear search"
+            hidden
+        >
+            &times;
+        </button>
 
-            <button id="searchButton">Search</button>
+        <button id="searchButton" type="button">Search</button>
+    </div>
+
+    <div class="search-options">
+
+        <div class="option-group algorithm-group">
+            <label>Search Algorithm</label>
+
+            <input type="hidden" id="algorithmSelect" value="inverted_index">
+
+            <div class="algorithm-dropdown" id="algorithmDropdown">
+                <button
+                    type="button"
+                    class="algorithm-dropdown-trigger"
+                    id="algorithmDropdownTrigger"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                >
+                    <span id="selectedAlgorithmName">Inverted Index</span>
+                    <span id="selectedAlgorithmComplexity">O(P)</span>
+                    <span class="dropdown-chevron"></span>
+                </button>
+
+                <div class="algorithm-dropdown-menu" id="algorithmDropdownMenu" hidden>
+
+                    <button type="button" class="algorithm-option active"
+                            data-algorithm="inverted_index" aria-pressed="true">
+                        <span class="algorithm-option-info">
+                            <span class="algorithm-option-name">Inverted Index</span>
+                            <span class="algorithm-option-description">
+                                Finds matching movies using a pre-built keyword index.
+                            </span>
+                        </span>
+                        <span class="algorithm-option-complexity">O(P)</span>
+                    </button>
+
+                    <button type="button" class="algorithm-option"
+                            data-algorithm="linear" aria-pressed="false">
+                        <span class="algorithm-option-info">
+                            <span class="algorithm-option-name">Linear Search</span>
+                            <span class="algorithm-option-description">
+                                Checks each movie individually to find matching titles.
+                            </span>
+                        </span>
+                        <span class="algorithm-option-complexity">O(N)</span>
+                    </button>
+
+                    <button type="button" class="algorithm-option"
+                            data-algorithm="binary" aria-pressed="false">
+                        <span class="algorithm-option-info">
+                            <span class="algorithm-option-name">Binary Search</span>
+                            <span class="algorithm-option-description">
+                                Repeatedly halves a sorted collection to find an exact title.
+                            </span>
+                        </span>
+                        <span class="algorithm-option-complexity">O(log N)</span>
+                    </button>
+
+                    <button type="button" class="algorithm-option"
+                            data-algorithm="hash" aria-pressed="false">
+                        <span class="algorithm-option-info">
+                            <span class="algorithm-option-name">Hash Search</span>
+                            <span class="algorithm-option-description">
+                                Uses a hash table for fast exact-title lookups.
+                            </span>
+                        </span>
+                        <span class="algorithm-option-complexity">O(1) avg.</span>
+                    </button>
+
+                </div>
+
+            </div>
         </div>
 
+        <div class="option-group" id="matchModeGroup">
+            <label>Keyword Matching</label>
 
-        <!-- SEARCH OPTIONS -->
-        <div class="search-options">
+            <div class="match-mode-toggle" role="group" aria-label="Keyword matching mode">
+                <input type="hidden" id="matchModeSelect" value="OR">
 
-            <div class="option-group">
-                <label for="algorithmSelect">Search Algorithm</label>
+                <button type="button" class="active" data-mode="OR" aria-pressed="true">
+                    OR
+                </button>
 
-                <select id="algorithmSelect">
-                    <option value="inverted_index">Inverted Index</option>
-                    <option value="linear">Linear Search</option>
-                    <option value="binary">Binary Search</option>
-                    <option value="hash">Hash Search</option>
-                </select>
+                <button type="button" data-mode="AND" aria-pressed="false">
+                    AND
+                </button>
             </div>
-
-
-            <div class="option-group" id="matchModeGroup">
-                <label for="matchModeSelect">Keyword Matching</label>
-
-                <select id="matchModeSelect">
-                    <option value="OR">OR - Any keyword</option>
-                    <option value="AND">AND - All keywords</option>
-                </select>
-            </div>
-
         </div>
 
-    </section>
+    </div>
 
+</section>
 
-    <!-- RESULTS SECTION -->
-    <main class="container results-section">
+<section class="container results-section">
 
-        <div class="results-heading">
-            <h2 id="resultsTitle">Discover Movies</h2>
+    <div class="results-heading">
+        <h2 id="resultsTitle">Search Results</h2>
+    </div>
+
+    <div class="stats-grid" id="statsGrid">
+
+        <div class="stat-card">
+            <span class="stat-label">MATCHES</span>
+            <span class="stat-value" id="matchCount">--</span>
+            <span class="stat-detail">Movies found</span>
         </div>
 
-        <div class="stats-grid" id="statsGrid">
-
-            <div class="stat-card">
-                <span class="stat-label">MATCHES</span>
-                <span class="stat-value" id="matchCount">--</span>
-                <span class="stat-detail">Movies found</span>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-label">ALGORITHM</span>
-                <span class="stat-value stat-algorithm" id="algorithmStat">--</span>
-                <span class="stat-detail">Search method</span>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-label">OPERATIONS</span>
-                <span class="stat-value" id="operationsCount">--</span>
-                <span class="stat-detail">Search operations</span>
-            </div>
-
-            <div class="stat-card">
-                <span class="stat-label">DISPLAYING</span>
-                <span class="stat-value" id="displayCount">--</span>
-                <span class="stat-detail" id="displayDetail">Results shown</span>
-            </div>
-
+        <div class="stat-card">
+            <span class="stat-label">ALGORITHM</span>
+            <span class="stat-value stat-algorithm" id="algorithmStat">--</span>
+            <span class="stat-detail">Search method</span>
         </div>
 
-
-        <div id="resultsContainer">
-
-            <div class="message">
-                Enter a movie title or keyword to get started.
-            </div>
-
+        <div class="stat-card">
+            <span class="stat-label">OPERATIONS</span>
+            <span class="stat-value" id="operationsCount">--</span>
+            <span class="stat-detail">Search operations</span>
         </div>
 
-    </main>
+        <div class="stat-card">
+            <span class="stat-label">DISPLAYING</span>
+            <span class="stat-value" id="displayCount">--</span>
+            <span class="stat-detail" id="displayDetail">Results shown</span>
+        </div>
 
+    </div>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>The Media Atlas | Analysis of Algorithms Project</p>
+    <div id="resultsContainer">
+        <div class="message">
+            Enter a movie title or keyword to get started.
+        </div>
+    </div>
 
-        <p>
-            This product uses the TMDB API but is not endorsed or certified by TMDB.
-        </p>
-    </footer>
+</section>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}
 
-</body>
-</html>
+{% block scripts %}
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

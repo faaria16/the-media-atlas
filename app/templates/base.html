@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}The Media Atlas{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="{{ url_for('main.home') }}" class="logo" aria-label="The Media Atlas home">
+                <span class="logo-the">THE</span>
+                <span class="logo-media">MEDIA</span>
+                <span class="logo-atlas">ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="{{ url_for('main.home') }}"
+                class="{% if active_page == 'search' %}active{% endif %}">
+                    Search
+                </a>
+
+                {% if config['PORTFOLIO_BASE_URL'] %}
+                    <a href="{{ config['PORTFOLIO_BASE_URL'] }}/algorithms/index.html"
+                    target="_blank" rel="noopener noreferrer">
+                        Algorithm Explorer
+                    </a>
+
+                    <a href="{{ config['PORTFOLIO_BASE_URL'] }}/pages/about.html"
+                    target="_blank" rel="noopener noreferrer">
+                        About
+                    </a>
+                {% else %}
+                    <span class="nav-link-disabled"
+                        title="Available after the portfolio is published">
+                        Algorithm Explorer
+                    </span>
+
+                    <span class="nav-link-disabled"
+                        title="Available after the portfolio is published">
+                        About
+                    </span>
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="page-content" data-portfolio-url="{{ config['PORTFOLIO_BASE_URL'] }}">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 The Media Atlas · CPS 3440 · Algorithm Engineering Portfolio Project</p>
+        <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* =========================================
+   THE MEDIA ATLAS — HEADER & FOOTER
+   ========================================= */
+
+/* Header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(16, 13, 20, 0.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 18px 0;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+/* Wordmark */
+.wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    line-height: 32px;
+}
+
+.wordmark-gradient {
+    background: linear-gradient(110deg, #F9A8D4, #DB2777);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navigation */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-link {
+    position: relative;
+    padding-block: 0;
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-primary);
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(110deg, #F9A8D4, #DB2777);
+}
+
+/* Footer */
+.site-footer {
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+    background: rgba(16, 13, 20, 0.65);
+}
+
+.footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 24px;
+}
+
+.footer-github {
+    color: var(--text-muted);
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.footer-github:hover {
+    color: var(--pink-soft);
+}
+
+.footer-attribution {
+    color: var(--text-subtle);
+    font-size: 12px;
+}
+
+.footer-bottom {
+    padding-block: 18px;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-subtle);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Responsive header and footer */
+@media (max-width: 768px) {
+    .header-inner {
+        gap: 20px;
+    }
+
+    .main-nav {
+        gap: 20px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+    .wordmark {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 560px) {
+    .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .main-nav {
+        gap: 22px;
+    }
+
+    .nav-link {
+        padding-block: 2px;
+        font-size: 11px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .footer-bottom {
+        line-height: 1.8;
+    }
+}

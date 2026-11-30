@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the performance benchmarks and experimental results of The Media Atlas algorithms.">
+    <title>Results & Benchmarking | The Media Atlas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../assets/js/main.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span> <span class="wordmark-gradient">MEDIA</span> <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../pages/search.html">Search</a>
+                <a href="index.html" class="active">Algorithm Explorer</a>
+                <a href="../pages/about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="algorithm-detail-hero">
+            <div class="container">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <a href="index.html">Algorithm Explorer</a>
+                    <span>/</span>
+                    <span>Results & Benchmarking</span>
+                </div>
+
+                <span class="section-eyebrow">EXPERIMENTAL ANALYSIS</span>
+                <h1>Results & <span class="gradient-text">Benchmarking</span></h1>
+                <p class="algorithm-hero-description">
+                    Measuring how algorithmic choices affect execution time
+                    and memory usage across different input sizes.
+                </p>
+
+                <div class="algorithm-facts">
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Large Dataset</span>
+                        <strong>100,000</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Large Benchmark Trials</span>
+                        <strong>10</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Original Benchmark Trials</span>
+                        <strong>20</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Random Seed</span>
+                        <strong>42</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section algorithm-content-section">
+            <div class="container algorithm-content">
+                <article class="algorithm-article benchmarking-page">
+
+                <section class="article-section" id="methodology">
+                    <span class="section-eyebrow">01 / METHODOLOGY</span>
+                    <h2>How We Tested</h2>
+                    <p>
+                        We conducted controlled experiments to observe how
+                        different searching and ranking strategies behave
+                        as input sizes increase. The experiments use local
+                        movie data and repeat measurements to reduce the
+                        influence of individual timing fluctuations.
+                    </p>
+
+                    <div class="methodology-grid">
+                        <div class="methodology-card">
+                            <span class="methodology-number">01</span>
+                            <h3>Input Sizes</h3>
+                            <p>
+                                The original benchmarks use input sizes
+                                between 100 and 1,000. Larger ranking
+                                experiments extend to 100,000 movies.
+                            </p>
+                        </div>
+
+                        <div class="methodology-card">
+                            <span class="methodology-number">02</span>
+                            <h3>Repeated Trials</h3>
+                            <p>
+                                Original benchmarks use 20 repetitions.
+                                Large ranking benchmarks use 10 repetitions
+                                per input size.
+                            </p>
+                        </div>
+
+                        <div class="methodology-card">
+                            <span class="methodology-number">03</span>
+                            <h3>Measurements</h3>
+                            <p>
+                                Execution time and Python-tracked peak
+                                memory allocation are used to evaluate
+                                performance.
+                            </p>
+                        </div>
+
+                        <div class="methodology-card">
+                            <span class="methodology-number">04</span>
+                            <h3>Reproducibility</h3>
+                            <p>
+                                A fixed random seed of 42 is used in the
+                                original benchmark setup to make generated
+                                test inputs reproducible.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-note">
+                        <strong>Important distinction</strong>
+                        <p>
+                            Searching algorithms perform different
+                            operations. Linear Search performs partial-title
+                            matching, Binary Search and Hash Search perform
+                            exact-title lookup, and Inverted Index performs
+                            token-based search. Their raw execution times
+                            should not be treated as a direct comparison of
+                            identical workloads.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="article-section" id="search-results">
+                    <span class="section-eyebrow">02 / SEARCH BENCHMARKS</span>
+                    <h2>Search Algorithms: Complexity Analysis</h2>
+                    <p>
+                        This section summarizes the theoretical time complexity
+                        of the four search approaches. The original search
+                        experiments use different workloads, so their execution
+                        times should not be interpreted as a direct comparison
+                        of equivalent operations.
+                    </p>
+
+                    <div class="benchmark-table-wrapper">
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Search Operation</th>
+                                    <th>Expected Complexity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Linear Search</td>
+                                    <td>Partial-title matching</td>
+                                    <td><code>O(n)</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Binary Search</td>
+                                    <td>Exact-title lookup</td>
+                                    <td><code>O(log n)</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Hash Search</td>
+                                    <td>Exact-title lookup</td>
+                                    <td><code>O(1)</code> average</td>
+                                </tr>
+                                <tr>
+                                    <td>Inverted Index</td>
+                                    <td>Token-based search</td>
+                                    <td>Posting-list dependent</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        These theoretical complexities describe different
+                        operations and assumptions. In particular, Binary
+                        Search requires sorted data, Hash Search requires
+                        a constructed hash table, and Inverted Index
+                        requires a prebuilt index.
+                    </p>
+
+                    <div class="benchmark-note">
+                        <strong>Interpreting the results</strong>
+                        <p>
+                            Index construction and preprocessing are
+                            separate costs from individual queries.
+                            The experiments measure query execution using
+                            the prepared search structures. This reflects
+                            repeated searches against structures built
+                            when the application starts.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="article-section" id="ranking-results">
+                    <span class="section-eyebrow">03 / RANKING BENCHMARKS</span>
+                    <h2>Full Sorting vs. Top-K Heap</h2>
+                    <p>
+                        The ranking benchmark compares two strategies
+                        using the same scoring function and top-result
+                        requirement. Both strategies score every movie;
+                        the difference is how they select and order
+                        the highest-scoring results.
+                    </p>
+
+                    <div class="benchmark-highlight-grid">
+                        <div class="benchmark-highlight">
+                            <span class="benchmark-highlight-label">Full Sorting - 100K</span>
+                            <strong>1,953.9 ms</strong>
+                            <span>Median execution time</span>
+                        </div>
+                        <div class="benchmark-highlight">
+                            <span class="benchmark-highlight-label">Top-K Heap - 100K</span>
+                            <strong>1,780.1 ms</strong>
+                            <span>Median execution time</span>
+                        </div>
+                        <div class="benchmark-highlight">
+                            <span class="benchmark-highlight-label">Top-K Heap</span>
+                            <strong>8.9%</strong>
+                            <span>Lower execution time in this benchmark</span>
+                        </div>
+                    </div>
+
+                    <h3>Execution Time</h3>
+                    <p>
+                        At 100,000 movies, Full Sorting recorded a median
+                        of 1,953.9 ms, while Top-K Heap recorded 1,780.1 ms.
+                        In this particular experiment, Top-K Heap was
+                        approximately 8.9% faster.
+                    </p>
+
+                    <div class="benchmark-bar-chart">
+                        <div class="benchmark-bar-row">
+                            <div class="benchmark-bar-label">
+                                <span>Full Sorting</span>
+                                <strong>1,953.9 ms</strong>
+                            </div>
+                            <div class="benchmark-bar-track">
+                                <div class="benchmark-bar-fill full-sort-bar" style="width: 100%"></div>
+                            </div>
+                        </div>
+
+                        <div class="benchmark-bar-row">
+                            <div class="benchmark-bar-label">
+                                <span>Top-K Heap</span>
+                                <strong>1,780.1 ms</strong>
+                            </div>
+                            <div class="benchmark-bar-track">
+                                <div class="benchmark-bar-fill heap-bar" style="width: 91.1%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3>Peak Python-Tracked Memory</h3>
+                    <p>
+                        The memory measurements show a much larger
+                        difference. Full Sorting recorded 23,438.67 KB,
+                        while Top-K Heap recorded 25.19 KB of peak
+                        Python-tracked memory in the 100,000-movie test.
+                    </p>
+
+                    <div class="benchmark-highlight-grid">
+                        <div class="benchmark-highlight">
+                            <span class="benchmark-highlight-label">Full Sorting</span>
+                            <strong>23,438.67 KB</strong>
+                            <span>Peak Python-tracked memory</span>
+                        </div>
+                        <div class="benchmark-highlight">
+                            <span class="benchmark-highlight-label">Top-K Heap</span>
+                            <strong>25.19 KB</strong>
+                            <span>Peak Python-tracked memory</span>
+                        </div>
+                        <div class="benchmark-highlight">
+                            <span class="benchmark-highlight-label">Memory Difference</span>
+                            <strong>99.89%</strong>
+                            <span>Lower peak allocation for Top-K Heap</span>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-note">
+                        <strong>Understanding memory measurements</strong>
+                        <p>
+                            Memory values are measured using Python's
+                            allocation-tracking mechanism. They represent
+                            peak tracked Python allocations during the
+                            measured operation, not the complete memory
+                            footprint of the running application or
+                            operating system process.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="article-section" id="k-analysis">
+                    <span class="section-eyebrow">04 / SUPPLEMENTARY EXPERIMENT</span>
+                    <h2>Effect of K on Ranking Performance</h2>
+                    <p>
+                        A supplementary experiment examined how changing
+                        the requested number of results affects ranking
+                        performance. It used the full 100,000-movie dataset,
+                        the query "Batman", and five timing repetitions
+                        for each measurement. Median execution time and
+                        peak Python-tracked memory were recorded.
+                    </p>
+
+                    <h3>Execution Time</h3>
+                    <div class="benchmark-table-wrapper">
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>K</th>
+                                    <th>Full Sorting</th>
+                                    <th>Top-K Heap</th>
+                                    <th>Time Improvement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>10</td>
+                                    <td>1,908.83 ms</td>
+                                    <td>1,700.95 ms</td>
+                                    <td>10.89%</td>
+                                </tr>
+                                <tr>
+                                    <td>50</td>
+                                    <td>1,899.55 ms</td>
+                                    <td>1,702.56 ms</td>
+                                    <td>10.37%</td>
+                                </tr>
+                                <tr>
+                                    <td>1,000</td>
+                                    <td>1,911.06 ms</td>
+                                    <td>1,737.62 ms</td>
+                                    <td>9.07%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Peak Python-Tracked Memory</h3>
+                    <div class="benchmark-table-wrapper">
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>K</th>
+                                    <th>Full Sorting</th>
+                                    <th>Top-K Heap</th>
+                                    <th>Memory Reduction</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>10</td>
+                                    <td>23,437.73 KB</td>
+                                    <td>22.34 KB</td>
+                                    <td>99.90%</td>
+                                </tr>
+                                <tr>
+                                    <td>50</td>
+                                    <td>23,437.73 KB</td>
+                                    <td>26.22 KB</td>
+                                    <td>99.89%</td>
+                                </tr>
+                                <tr>
+                                    <td>1,000</td>
+                                    <td>23,437.73 KB</td>
+                                    <td>306.64 KB</td>
+                                    <td>98.69%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="benchmark-note">
+                        <strong>Interpreting the supplementary experiment</strong>
+                        <p>
+                            Top-K Heap used less peak Python-tracked memory
+                            at every tested value of K. Its memory usage
+                            increased as K increased, consistent with
+                            maintaining a heap containing up to K entries.
+                            These measurements are supplementary results
+                            from a separate experiment and should not be
+                            directly combined with the primary benchmark.
+                        </p>
+                    </div>
+                </section>
+                <section class="article-section" id="analysis">
+                    <span class="section-eyebrow">05 / ANALYSIS</span>
+                    <h2>Theory vs. Observation</h2>
+                    <p>
+                        The theoretical analysis helps explain why an
+                        algorithm should scale in a particular way.
+                        Benchmark results show how an implementation
+                        behaves in an actual execution environment.
+                    </p>
+
+                    <div class="complexity-table-wrapper">
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Factor</th>
+                                    <th>Full Sorting</th>
+                                    <th>Top-K Heap</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Scoring work</td>
+                                    <td>O(n)</td>
+                                    <td>O(n)</td>
+                                </tr>
+                                <tr>
+                                    <td>Selection and final ordering</td>
+                                    <td>O(n log n)</td>
+                                    <td>O(n log k + k log k)</td>
+                                </tr>
+                                <tr>
+                                    <td>Auxiliary selection storage</td>
+                                    <td>O(n)</td>
+                                    <td>O(k)</td>
+                                </tr>
+                                <tr>
+                                    <td>Best suited for</td>
+                                    <td>Complete ordering</td>
+                                    <td>Only the top k results</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>
+                        The measurements support the expected memory
+                        advantage of maintaining a bounded heap when
+                        k is small relative to n. The observed execution
+                        time difference is more modest because actual
+                        performance also depends on implementation
+                        overhead, scoring costs, data distribution,
+                        and the Python runtime.
+                    </p>
+
+                    <p>
+                        These results are specific to our implementation
+                        and experimental environment. They should not be
+                        interpreted as a universal guarantee that a heap
+                        will always be faster than sorting.
+                    </p>
+                </section>
+
+                <section class="article-section" id="limitations">
+                    <span class="section-eyebrow">06 / LIMITATIONS</span>
+                    <h2>Experimental Considerations</h2>
+
+                    <ul class="content-list">
+                        <li>
+                            <strong>Hardware dependence:</strong>
+                            Execution times vary with processor, memory,
+                            operating system, and background activity.
+                        </li>
+                        <li>
+                            <strong>Implementation dependence:</strong>
+                            Language runtime and data structure choices
+                            can affect practical performance.
+                        </li>
+                        <li>
+                            <strong>Preprocessing:</strong>
+                            Search structures are prepared before individual
+                            query measurements, so construction cost is
+                            not included in query execution time.
+                        </li>
+                        <li>
+                            <strong>Dataset scope:</strong>
+                            The experiments use a 100,000-movie sample,
+                            not every movie in the TMDB database.
+                        </li>
+                        <li>
+                            <strong>Memory scope:</strong>
+                            Python-tracked peak allocations are not a
+                            measurement of total process RAM.
+                        </li>
+                    </ul>
+                </section>
+
+                <div class="algorithm-page-navigation">
+                    <a href="top-k-heap.html" class="algorithm-nav-link">
+                        <span>Previous strategy</span>
+                        <strong>&#8592; Top-K Heap</strong>
+                    </a>
+                    <a href="index.html" class="algorithm-nav-link next">
+                        <span>Return to</span>
+                        <strong>Algorithm Explorer &#8594;</strong>
+                    </a>
+                </div>
+
+            </article>
+
+            <aside class="algorithm-sidebar">
+
+                <div class="sidebar-panel">
+                    <span class="sidebar-heading">ON THIS PAGE</span>
+                    <nav class="sidebar-nav" aria-label="Page sections">
+                        <a href="#methodology">Methodology</a>
+                        <a href="#search-results">Search Benchmarks</a>
+                        <a href="#ranking-results">Ranking Benchmarks</a>
+                        <a href="#k-analysis">Effect of K on Ranking Performance</a>
+                        <a href="#analysis">Theory vs. Observation</a>
+                        <a href="#limitations">Limitations</a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-panel sidebar-next">
+                    <span class="sidebar-heading">EXPLORE ALGORITHMS</span>
+                    <h3>Algorithm Explorer</h3>
+                    <p>
+                        Explore the implementations, visualizations, and
+                        complexity analysis of all six algorithms.
+                    </p>
+                    <a href="index.html">
+                        Explore algorithms &#8594;
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a href="https://github.com/faaria16/the-media-atlas" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository
+                </a>
+                <span>Movie data provided by TMDB.</span>
+            </div>
+            <div class="footer-bottom">
+                © 2026 The Media Atlas - CPS 3440 - Algorithm Engineering Portfolio Project
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

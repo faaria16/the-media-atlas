@@ -30,7 +30,11 @@ movie_inverted_index = build_inverted_index(movies)
 
 @main.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html", active_page="search")
+
+
+
+
 
 
 @main.route("/health")
@@ -51,14 +55,17 @@ def search():
         results, operations = linear_search_partial(movies, query)
 
     elif algorithm == "binary":
-        movie, operations = binary_search_exact(sorted_movies, query)
-        results = [movie] if movie else []
+        results, operations = binary_search_exact(sorted_movies, query)
 
     elif algorithm == "hash":
-        results = hash_search_exact(movie_hash_table, query)
-        operations = None
+        results, operations = hash_search_exact(movie_hash_table, query)
 
     elif algorithm == "inverted_index":
+        if match_mode not in ("OR", "AND"):
+            return jsonify({
+                "error": "match_mode must be 'OR' or 'AND'"
+            }), 400
+
         results, operations = inverted_index_search(
             movie_inverted_index,
             movies,
@@ -88,7 +95,10 @@ def search():
 @main.route("/recommendations")
 def recommendations():
     query = request.args.get("q", "").strip()
-    k = request.args.get("k", default=10, type=int)
+    try:
+        k = int(request.args.get("k", 10))
+    except ValueError:
+        return jsonify({"error": "k must be an integer"}), 400
 
     if not query:
         return jsonify({"error": "Please provide a search query using ?q="}), 400

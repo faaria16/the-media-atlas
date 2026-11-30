@@ -1,0 +1,448 @@
+   ABOUT PAGE — ARCHITECTURE DIAGRAM
+   ========================================= */
+
+.architecture-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 760px;
+    margin: 32px auto 28px;
+}
+
+.architecture-node {
+    position: relative;
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 18px;
+    padding: 22px 26px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition:
+        border-color var(--transition-normal),
+        background var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.architecture-node:hover {
+    background: var(--bg-elevated);
+    border-color: rgba(219, 39, 119, 0.5);
+    transform: translateY(-2px);
+}
+
+.architecture-node > span {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(219, 39, 119, 0.4);
+    border-radius: 12px;
+    background: rgba(190, 24, 93, 0.12);
+    color: var(--pink-soft);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.architecture-node > strong {
+    grid-column: 2;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.architecture-node > p {
+    grid-column: 2;
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.architecture-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    color: var(--pink-vibrant);
+    font-size: 21px;
+    line-height: 1;
+}
+
+/* Responsive architecture */
+@media (max-width: 560px) {
+    .architecture-flow {
+        margin-top: 24px;
+    }
+
+    .architecture-node {
+        grid-template-columns: 38px minmax(0, 1fr);
+        column-gap: 14px;
+        padding: 18px;
+    }
+
+    .architecture-node > span {
+        width: 36px;
+        height: 36px;
+        font-size: 11px;
+    }
+
+    .architecture-node > strong {
+        font-size: 14px;
+    }
+
+    .architecture-node > p {
+        font-size: 11px;
+    }
+
+    .architecture-connector {
+        height: 32px;
+    }
+}
+
+
+/* =========================================
+   ABOUT PAGE — CONTENT LAYOUT
+   ========================================= */
+
+.about-page .algorithm-article {
+    max-width: 100%;
+}
+
+.about-page .article-section {
+    margin-bottom: 88px;
+}
+
+.about-page .article-section h2 {
+    margin-bottom: 24px;
+    font-size: 30px;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+}
+
+.about-page .article-section h3 {
+    margin-top: 34px;
+    margin-bottom: 14px;
+    font-size: 19px;
+}
+
+.about-page .article-section > p {
+    max-width: 760px;
+    color: var(--text-muted);
+    line-height: 1.9;
+}
+
+
+
+
+
+
+
+/* Spacing before the solution cards */
+.about-page #solution > p {
+    margin-bottom: 30px;
+}
+
+/* Balanced two-column solution grid */
+.about-page #solution .methodology-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.about-page #solution .methodology-card {
+    min-height: 190px;
+}
+
+.about-page .article-section > p + p {
+    margin-top: 18px;
+}
+
+/* Dataset statistics */
+
+.about-page .benchmark-highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 32px 0 38px;
+}
+
+.about-page .benchmark-highlight {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 24px 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.about-page .benchmark-highlight-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.about-page .benchmark-highlight strong {
+    color: var(--pink-soft);
+    font-family: var(--font-heading);
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.about-page .benchmark-highlight > span:last-child {
+    color: var(--text-subtle);
+    font-size: 12px;
+}
+
+/* Data attribution */
+
+.about-page .benchmark-note {
+    margin-top: 30px;
+    padding: 22px 24px;
+    background: rgba(25, 20, 31, 0.72);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--pink-rich);
+    border-radius: var(--radius-md);
+}
+
+.about-page .benchmark-note > strong {
+    display: block;
+    margin-bottom: 9px;
+    font-family: var(--font-heading);
+    font-size: 14px;
+}
+
+.about-page .benchmark-note p {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+/* Algorithm links */
+
+.about-page .algorithm-link-list,
+.about-page .resource-link-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.about-page .algorithm-link-list a,
+.about-page .resource-link-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 19px 22px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition:
+        border-color var(--transition-normal),
+        background var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.about-page .algorithm-link-list a:hover,
+.about-page .resource-link-list a:hover {
+    background: var(--bg-elevated);
+    border-color: rgba(219, 39, 119, 0.5);
+    transform: translateY(-2px);
+}
+
+.about-page .algorithm-link-list a strong,
+.about-page .resource-link-list a strong {
+    flex: 0 0 155px;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 14px;
+}
+
+.about-page .algorithm-link-list a span,
+.about-page .resource-link-list a span {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.about-page .algorithm-link-list a span:last-child {
+    flex: 0 0 auto;
+    color: var(--pink-soft);
+    font-size: 17px;
+}
+
+.about-page .resource-link-list a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 5px;
+}
+
+.about-page .resource-link-list a strong {
+    grid-column: 1;
+}
+
+.about-page .resource-link-list a span {
+    grid-column: 1;
+}
+
+.about-page .resource-link-list a span:last-child {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    color: var(--pink-soft);
+    font-size: 12px;
+}
+
+/* Ranking formula */
+
+.about-page .ranking-formula {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 30px 0;
+    padding: 30px;
+    background:
+        linear-gradient(120deg, rgba(157, 23, 77, 0.18), rgba(25, 20, 31, 0.92));
+    border: 1px solid rgba(219, 39, 119, 0.35);
+    border-radius: var(--radius-lg);
+}
+
+.about-page .formula-label {
+    color: var(--pink-soft);
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.about-page .ranking-formula > strong {
+    font-family: var(--font-heading);
+    font-size: clamp(18px, 2.2vw, 25px);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Technologies */
+
+.about-page .technology-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.about-page .technology-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 112px;
+    padding: 22px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition:
+        border-color var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.about-page .technology-card:hover {
+    border-color: rgba(219, 39, 119, 0.45);
+    transform: translateY(-2px);
+}
+
+.about-page .technology-card strong {
+    font-family: var(--font-heading);
+    font-size: 15px;
+}
+
+.about-page .technology-card span {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Academic project information */
+
+.about-page .project-information {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.about-page .project-information > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.about-page .project-information > div > span {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.about-page .project-information strong {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* About page responsive layout */
+
+@media (max-width: 900px) {
+    .about-page .benchmark-highlight-grid,
+    .about-page .project-information {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .about-page .article-section {
+        margin-bottom: 64px;
+    }
+
+    .about-page .article-section h2 {
+        font-size: 25px;
+    }
+
+    .about-page .benchmark-highlight-grid,
+    .about-page .technology-grid,
+    .about-page .project-information {
+        grid-template-columns: 1fr;
+    }
+
+    .about-page .benchmark-highlight {
+        padding: 20px;
+    }
+
+    .about-page .ranking-formula {
+        padding: 22px;
+    }
+
+    .about-page .algorithm-link-list a {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+    }
+
+    .about-page .algorithm-link-list a strong {
+        flex-basis: 100%;
+    }
+
+    .about-page .resource-link-list a {
+        padding: 18px;
+    }
+}

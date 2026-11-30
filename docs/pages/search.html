@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Launch The Media Atlas movie search application and explore its algorithm-powered search experience.">
+    <title>Movie Search | The Media Atlas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../assets/js/main.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span> <span class="wordmark-gradient">MEDIA</span> <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="search.html" class="active">Search</a>
+                <a href="../algorithms/index.html">Algorithm Explorer</a>
+                <a href="about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="algorithm-detail-hero">
+            <div class="container">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <span>Movie Search</span>
+                </div>
+
+                <span class="section-eyebrow">THE INTERACTIVE APPLICATION</span>
+                <h1>Explore Movie Search <span class="gradient-text">Algorithms.</span></h1>
+                <p class="algorithm-hero-description">
+                    Explore how different searching and ranking algorithms
+                    work through an interactive application built around
+                    a collection of 100,000 movies.
+                </p>
+
+                <div class="search-launch-panel">
+                    <div class="search-launch-icon">
+                        <span>&#8981;</span>
+                    </div>
+
+                    <h2>The Movie Search Application</h2>
+
+                    <p>
+                        Choose a search algorithm, explore matching movies,
+                        and see how different approaches affect the results.
+                    </p>
+
+                    <a href="#" class="btn btn-primary search-launch-button"
+                       id="launch-search-button">
+                        Launch Movie Search
+                        <span aria-hidden="true">&#8594;</span>
+                    </a>
+
+                    <span class="search-launch-caption">
+                        Opens the Flask application running locally on this computer.
+                    </span>
+                </div>
+
+                <div class="search-feature-grid">
+                    <div class="search-feature-card">
+                        <span class="feature-number">01</span>
+                        <h3>Choose an Algorithm</h3>
+                        <p>
+                            Compare Linear Search, Binary Search,
+                            Hash Search, and Inverted Index.
+                        </p>
+                    </div>
+
+                    <div class="search-feature-card">
+                        <span class="feature-number">02</span>
+                        <h3>Explore Movie Results</h3>
+                        <p>
+                            Browse matching movies with their details
+                            and calculated ranking scores.
+                        </p>
+                    </div>
+
+                    <div class="search-feature-card">
+                        <span class="feature-number">03</span>
+                        <h3>Understand Performance</h3>
+                        <p>
+                            Learn how different search strategies work and
+                            compare their theoretical time and space complexity.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="search-launch-note">
+                    <strong>Before launching the application</strong>
+                    <p>
+                        The Media Atlas portfolio is hosted as a static
+                        website on GitHub Pages, while the interactive
+                        movie search uses a Python Flask backend running
+                        locally on your computer. Start the Flask
+                        application first, then select Launch Movie Search.
+                    </p>
+                </div>
+
+                <div class="search-back-link">
+                    <a href="../algorithms/index.html">
+                        Explore the algorithms behind the application &#8594;
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a href="https://github.com/faaria16/the-media-atlas" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository
+                </a>
+                <span>Movie data provided by TMDB.</span>
+            </div>
+            <div class="footer-bottom">
+                &#169; 2026 The Media Atlas &#183; CPS 3440 &#183; Algorithm Engineering Portfolio Project
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

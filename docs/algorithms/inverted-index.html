@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore how an inverted index enables token-based movie searches across titles and overviews.">
+    <title>Inverted Index | The Media Atlas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../assets/js/main.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span> <span class="wordmark-gradient">MEDIA</span> <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../pages/search.html">Search</a>
+                <a href="index.html" class="active">Algorithm Explorer</a>
+                <a href="../pages/about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="algorithm-detail-hero">
+            <div class="container">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <a href="index.html">Algorithm Explorer</a>
+                    <span>/</span>
+                    <span>Inverted Index</span>
+                </div>
+
+                <span class="section-eyebrow">SEARCH ALGORITHM 04</span>
+                <h1>Inverted <span class="gradient-text">Index</span></h1>
+                <p class="algorithm-hero-description">
+                    Search movie titles and overviews efficiently by mapping
+                    individual words to the movie records that contain them.
+                </p>
+
+                <div class="algorithm-facts">
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Query Best</span>
+                        <strong>Posting-list dependent</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Query Cost</span>
+                        <strong>Term dependent</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Index Build</span>
+                        <strong>O(total tokens)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Space</span>
+                        <strong>O(total tokens)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section algorithm-content-section">
+            <div class="container algorithm-content">
+                <article class="algorithm-article">
+
+                <!-- Overview -->
+                <section class="article-section" id="overview">
+                    <span class="section-eyebrow">01 / OVERVIEW</span>
+                    <h2>How does it work?</h2>
+
+                    <p>
+                        An inverted index is a data structure that maps
+                        searchable words to the movie records containing
+                        them. Instead of scanning every movie for each
+                        query, it retrieves the records associated with
+                        the query's individual tokens.
+                    </p>
+
+                    <p>
+                        By combining the retrieved posting lists, the
+                        algorithm can support different matching rules.
+                        AND matching requires every query word to appear,
+                        while OR matching accepts records containing
+                        at least one of the words.
+                    </p>
+
+                    <div class="article-callout">
+                        <strong>In The Media Atlas</strong>
+                        <p>
+                            Our Inverted Index searches tokens from movie
+                            titles and overviews. The index is constructed
+                            once and reused across subsequent queries,
+                            with support for both AND and OR matching.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Visualization -->
+                <section class="algorithm-demo-section" id="visualization">
+                    <div class="article-section-heading">
+                        <span class="section-eyebrow">02 / VISUALIZATION</span>
+                        <h2>See it in action.</h2>
+                        <p>
+                            Instead of checking every movie for every query,
+                            an inverted index stores a list of movie records
+                            associated with each word.
+                        </p>
+                    </div>
+
+                    <div class="demo-panel" id="inverted-index-demo">
+
+                        <div class="demo-panel-header">
+                            <div>
+                                <span class="demo-label">INTERACTIVE DEMONSTRATION</span>
+                                <h3>From Words to Movies</h3>
+                            </div>
+                            <span class="pill">Inverted index</span>
+                        </div>
+
+                        <p class="demo-instruction">
+                            Enter one or more words to find movies containing those tokens.
+                            Choose AND to require every word, or OR to accept any word.
+                        </p>
+
+                        <div class="demo-controls">
+                            <input
+                                type="text"
+                                data-search-input
+                                placeholder="Try dark knight..."
+                                aria-label="Search words"
+                            >
+
+                            <select data-match-mode aria-label="Match mode">
+                                <option value="AND" selected>AND &#8212; All words</option>
+                                <option value="OR">OR &#8212; Any word</option>
+                            </select>
+
+                            <button type="button" data-start>Search</button>
+                            <button type="button" data-reset>Reset</button>
+                        </div>
+
+                        <div class="demo-status" data-status aria-live="polite">
+                            Enter search words and select a matching mode.
+                        </div>
+
+                        <div class="inverted-index-visual" data-items aria-live="polite"></div>
+
+                        <p class="demo-disclaimer">
+                            Educational demonstration using a small sample movie collection.
+                            Independent of the live movie-search backend.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <section class="article-section" id="implementation">
+                    <span class="section-eyebrow">03 / IMPLEMENTATION</span>
+                    <h2>Our Implementation</h2>
+                    <p>
+                        An inverted index reverses the usual relationship
+                        between documents and words. Instead of examining
+                        each movie to find its words, it stores a mapping
+                        from each token to the movie records containing it.
+                    </p>
+
+                    <ol class="explanation-list">
+                        <li>
+                            <strong>Tokenize the collection.</strong>
+                            Extract searchable words from movie titles and
+                            overviews using the project's text-processing rules.
+                        </li>
+                        <li>
+                            <strong>Build posting lists.</strong>
+                            Associate each token with the identifiers of
+                            movies containing that token.
+                        </li>
+                        <li>
+                            <strong>Process the query.</strong>
+                            Tokenize the user's search text and retrieve
+                            the posting list for each query token.
+                        </li>
+                        <li>
+                            <strong>Combine the results.</strong>
+                            AND matching finds the intersection of the
+                            posting lists. OR matching finds their union.
+                        </li>
+                        <li>
+                            <strong>Rank matching movies.</strong>
+                            The matching records can then be scored and
+                            ranked using the project's ranking formula.
+                        </li>
+                    </ol>
+
+                    <p>
+                        The index is built once and reused for subsequent
+                        searches. This means query-time measurements do
+                        not include the initial index construction.
+                    </p>
+                </section>
+
+                <section class="article-section" id="pseudocode">
+                    <span class="section-eyebrow">04 / PSEUDOCODE</span>
+                    <h2>Algorithm Pseudocode</h2>
+                    <p>
+                        The following pseudocode illustrates index
+                        construction and the combination of posting lists.
+                    </p>
+
+                    <pre class="pseudocode"><code>BUILD-INVERTED-INDEX(movies):
+    index = empty mapping
+
+    for each movie in movies:
+        tokens = tokenize(movie.title + movie.overview)
+
+        for each token in tokens:
+            add movie.id to index[token]
+
+    return index
+
+
+INVERTED-SEARCH(index, query, mode):
+    tokens = tokenize(query)
+
+    if tokens is empty:
+        return empty results
+
+    posting_lists = []
+
+    for each token in tokens:
+        if token exists in index:
+            add index[token] to posting_lists
+        else:
+            if mode == AND:
+                return empty results
+
+    if mode == AND:
+        return intersection(posting_lists)
+
+    else:
+        return union(posting_lists)</code></pre>
+
+                    <p class="pseudocode-note">
+                        Conceptual pseudocode: the exact posting-list
+                        representation and combination operations depend
+                        on the implementation.
+                    </p>
+                </section>
+
+                <section class="article-section" id="complexity">
+                    <span class="section-eyebrow">05 / COMPLEXITY ANALYSIS</span>
+                    <h2>Time & Space Complexity</h2>
+                    <p>
+                        Inverted-index performance depends on the number
+                        of indexed tokens and the lengths of the posting
+                        lists retrieved by a query. A single O(log n) or
+                        O(1) bound does not adequately describe every query.
+                    </p>
+
+                    <div class="complexity-table-wrapper">
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Complexity</th>
+                                    <th>Explanation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Index construction</td>
+                                    <td><code>O(T)</code></td>
+                                    <td>Processes the searchable tokens across the collection.</td>
+                                </tr>
+                                <tr>
+                                    <td>Posting retrieval</td>
+                                    <td><code>O(1)</code> average</td>
+                                    <td>Average hash-map access to retrieve a token's posting list, excluding token processing.</td>
+                                </tr>
+                                <tr>
+                                    <td>AND / OR combination</td>
+                                    <td>Posting-list dependent</td>
+                                    <td>Depends on the sizes and combination strategy of the retrieved lists.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="complexity-notes">
+                        <div>
+                            <h3>Auxiliary Space</h3>
+                            <p>
+                                O(T) for the index, where T is the total
+                                number of token occurrences across all
+                                indexed movie titles and overviews.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Query-Time Considerations</h3>
+                            <p>
+                                Query processing also involves tokenization,
+                                posting-list retrieval, result combination
+                                and storage of matching movie identifiers.
+                                These costs vary with the query and dataset.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="article-section" id="correctness">
+                    <span class="section-eyebrow">06 / CORRECTNESS</span>
+                    <h2>Why It Works</h2>
+                    <p>
+                        The index records which movies contain each
+                        searchable token. Combining these records according
+                        to the selected matching mode produces the intended
+                        set of matches.
+                    </p>
+
+                    <ul class="content-list">
+                        <li>
+                            <strong>Construction:</strong> Each indexed
+                            token is associated with the movie records
+                            in which it occurs.
+                        </li>
+                        <li>
+                            <strong>AND matching:</strong> The intersection
+                            contains exactly the records appearing in every
+                            retrieved posting list.
+                        </li>
+                        <li>
+                            <strong>OR matching:</strong> The union contains
+                            every record appearing in at least one retrieved
+                            posting list.
+                        </li>
+                    </ul>
+
+                    <p>
+                        Correctness depends on consistent tokenization
+                        during index construction and query processing.
+                    </p>
+                </section>
+
+                <section class="article-section" id="evaluation">
+                    <span class="section-eyebrow">07 / EVALUATION</span>
+                    <h2>Evaluation</h2>
+
+                    <div class="pros-cons-grid">
+                        <div class="pros-card pros-cons-card">
+                            <h3>Advantages</h3>
+                            <ul>
+                                <li>Searches across both titles and overviews.</li>
+                                <li>Avoids scanning every movie for each query.</li>
+                                <li>Supports AND and OR token matching.</li>
+                                <li>Reuses a precomputed index across searches.</li>
+                            </ul>
+                        </div>
+
+                        <div class="cons-card pros-cons-card">
+                            <h3>Limitations</h3>
+                            <ul>
+                                <li>Requires preprocessing before queries can run.</li>
+                                <li>Consumes additional memory for posting lists.</li>
+                                <li>Query cost depends on posting-list sizes.</li>
+                                <li>Results depend on tokenization and matching rules.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-note">
+                        <strong>Benchmarking note</strong>
+                        <p>
+                            Index construction and query processing are
+                            separate operations. Our query-time measurements
+                            reuse the prebuilt index. Inverted-index results
+                            also represent a different search task from
+                            exact-title and partial-title lookup, so raw
+                            timings should be interpreted accordingly.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Experimental Results -->
+                <section class="article-section" id="experimental-results">
+                    <span class="section-eyebrow">08 / EXPERIMENTAL RESULTS</span>
+                    <h2>From Theory to Observation</h2>
+
+                    <p>
+                        Our experiments evaluate searching algorithms across
+                        different input sizes. The Inverted Index uses a
+                        prebuilt token index, so query-time performance
+                        should be considered separately from the one-time
+                        cost of constructing the index.
+                    </p>
+
+                    <p>
+                        Inverted-index queries also perform a different
+                        search task from exact-title and partial-title
+                        lookups. Their measured timings should therefore
+                        be interpreted in the context of their distinct
+                        workloads.
+                    </p>
+
+                    <p>
+                        The measured results and benchmarking methodology
+                        are presented on our dedicated benchmarking page.
+                    </p>
+
+                    <a href="benchmarking.html" class="article-inline-link">
+                        Explore the complete benchmark analysis
+                        <span aria-hidden="true">&#8594;</span>
+                    </a>
+                </section>
+
+                <div class="algorithm-page-navigation">
+                    <a href="hash-search.html" class="algorithm-nav-link">
+                        <span>Previous algorithm</span>
+                        <strong>&#8592; Hash Search</strong>
+                    </a>
+                    <a href="full-sorting.html" class="algorithm-nav-link next">
+                        <span>Next strategy</span>
+                        <strong>Full Sorting &#8594;</strong>
+                    </a>
+                </div>
+
+            </article>
+
+            <aside class="algorithm-sidebar">
+
+                <div class="sidebar-panel">
+                    <span class="sidebar-heading">ON THIS PAGE</span>
+                    <nav class="sidebar-nav" aria-label="Page sections">
+                        <a href="#overview">Overview</a>
+                        <a href="#visualization">Visualization</a>
+                        <a href="#implementation">Implementation</a>
+                        <a href="#pseudocode">Pseudocode</a>
+                        <a href="#complexity">Complexity Analysis</a>
+                        <a href="#correctness">Correctness</a>
+                        <a href="#evaluation">Evaluation</a>
+                        <a href="#experimental-results">Experimental Results</a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-panel sidebar-next">
+                    <span class="sidebar-heading">UP NEXT</span>
+                    <h3>Full Sorting</h3>
+                    <p>
+                        Explore how sorting every matching movie
+                        produces a complete ranking.
+                    </p>
+                    <a href="full-sorting.html">
+                        Next strategy &#8594;
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a href="https://github.com/faaria16/the-media-atlas" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository
+                </a>
+                <span>Movie data provided by TMDB.</span>
+            </div>
+            <div class="footer-bottom">
+                Â© 2026 The Media Atlas Â· CPS 3440 Â· Algorithm Engineering Portfolio Project
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

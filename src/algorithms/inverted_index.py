@@ -45,37 +45,38 @@ def inverted_index_search(index, movies, query, match_mode="OR"):
         postings_accessed: Number of index entries examined
     """
 
+    match_mode = match_mode.upper()
+
+    if match_mode not in ("OR", "AND"):
+        raise ValueError("match_mode must be 'OR' or 'AND'")
+
     query_words = set(tokenize(query))
 
-    # Handle empty queries
     if not query_words:
         return [], 0
 
-    matching_positions = set()
+    matching_positions = None
     postings_accessed = 0
 
     for word in query_words:
-        if word in index:
-            word_positions = set(index[word])
-            postings_accessed += len(index[word])
+        if word not in index:
+            if match_mode == "AND":
+                matching_positions = set()
+                break
+            continue
 
-            if match_mode.upper() == "OR":
-                matching_positions.update(word_positions)
+        word_positions = set(index[word])
+        postings_accessed += len(index[word])
 
-            elif match_mode.upper() == "AND":
-                if not matching_positions:
-                    matching_positions = word_positions
-                else:
-                    matching_positions.intersection_update(word_positions)
-
-        elif match_mode.upper() == "AND":
-            # If any query word is missing, no movie can match all words.
-            matching_positions.clear()
-            break
-
+        if matching_positions is None:
+            matching_positions = word_positions
+        elif match_mode == "OR":
+            matching_positions.update(word_positions)
         else:
-            if match_mode.upper() != "OR":
-                raise ValueError("match_mode must be 'OR' or 'AND'")
+            matching_positions.intersection_update(word_positions)
+
+    if matching_positions is None:
+        matching_positions = set()
 
     results = [
         movies[position]

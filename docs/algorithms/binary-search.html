@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore how Binary Search finds exact movie titles in a sorted dataset.">
+    <title>Binary Search | The Media Atlas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../assets/js/main.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span> <span class="wordmark-gradient">MEDIA</span> <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../pages/search.html">Search</a>
+                <a href="index.html" class="active">Algorithm Explorer</a>
+                <a href="../pages/about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="algorithm-detail-hero">
+            <div class="container">
+                <div class="breadcrumbs breadcrumb">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <a href="index.html">Algorithm Explorer</a>
+                    <span>/</span>
+                    <span>Binary Search</span>
+                </div>
+
+                <span class="section-eyebrow">SEARCH ALGORITHM 02</span>
+                <h1>Binary <span class="gradient-text">Search</span></h1>
+                <p class="algorithm-detail-lead algorithm-hero-description">
+                    Find an exact movie title efficiently by repeatedly dividing
+                    a sorted collection in half.
+                </p>
+
+                <div class="algorithm-facts">
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Best Case</span>
+                        <strong>O(1)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Average Case</span>
+                        <strong>O(log n)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Worst Case</span>
+                        <strong>O(log n)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Space</span>
+                        <strong>O(1)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section algorithm-content-section">
+            <div class="container algorithm-content">
+                <article class="algorithm-article">
+
+                <!-- Overview -->
+                <section class="article-section" id="overview">
+                    <span class="section-eyebrow">01 / OVERVIEW</span>
+                    <h2>How does it work?</h2>
+
+                    <p>
+                        Binary Search is an efficient searching algorithm
+                        that repeatedly divides a sorted collection in half
+                        to locate a target element.
+                    </p>
+
+                    <p>
+                        Instead of examining every movie individually, it
+                        compares the target with the middle movie title and
+                        eliminates the half that cannot contain the result.
+                        This process continues until the exact title is
+                        found or no candidates remain.
+                    </p>
+
+                    <div class="article-callout">
+                        <strong>In The Media Atlas</strong>
+                        <p>
+                            Our Binary Search implementation performs
+                            exact-title lookup on sorted movie data.
+                            Unlike Linear Search, it does not support
+                            partial-title matching.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Visualization -->
+                <section class="algorithm-demo-section" id="visualization">
+                    <div class="article-section-heading">
+                        <span class="section-eyebrow">02 / VISUALIZATION</span>
+                        <h2>See it in action.</h2>
+                        <p>
+                            Binary Search requires sorted data. At each step, it
+                            compares the target with the middle element and
+                            eliminates half of the remaining search range.
+                        </p>
+                    </div>
+
+                    <div class="demo-panel" id="binary-search-demo">
+
+                        <div class="demo-panel-header">
+                            <div>
+                                <span class="demo-label">INTERACTIVE DEMONSTRATION</span>
+                                <h3>Finding a Movie Title</h3>
+                            </div>
+                            <span class="pill">Sorted dataset</span>
+                        </div>
+
+                        <div class="demo-controls">
+                            <input
+                                type="text"
+                                data-search-input
+                                placeholder="Try Inception..."
+                                aria-label="Exact movie title to search for"
+                            >
+                            <button type="button" data-start>Start Search</button>
+                            <button type="button" data-next>Next Step</button>
+                            <button type="button" data-reset>Reset</button>
+                        </div>
+
+                        <div class="demo-status" data-status aria-live="polite">
+                            Enter an exact movie title and select Start Search.
+                        </div>
+
+                        <div class="demo-array" data-items aria-live="polite"></div>
+
+                        <p class="demo-disclaimer">
+                            Educational demonstration using a small, alphabetically sorted
+                            sample dataset. Independent of the live movie-search backend.
+                        </p>
+
+                    </div>
+                </section>
+
+                <section class="article-section" id="implementation">
+                    <span class="section-eyebrow">03 / IMPLEMENTATION</span>
+                    <h2>How It Works</h2>
+                    <p>
+                        Binary Search operates on a collection sorted by movie
+                        title. It maintains two boundaries: the lowest and
+                        highest positions that may still contain the target.
+                    </p>
+                    <ol class="explanation-list">
+                        <li>
+                            <strong>Find the middle.</strong>
+                            Calculate the midpoint of the current search range.
+                        </li>
+                        <li>
+                            <strong>Compare titles.</strong>
+                            Compare the middle movie's title with the target.
+                        </li>
+                        <li>
+                            <strong>Eliminate half.</strong>
+                            If the target comes alphabetically before the
+                            middle title, continue in the left half. Otherwise,
+                            continue in the right half.
+                        </li>
+                        <li>
+                            <strong>Repeat or stop.</strong>
+                            Continue until the exact title is found or the
+                            search range becomes empty.
+                        </li>
+                    </ol>
+                    <p>
+                        In The Media Atlas, Binary Search is used for exact-title
+                        lookup. It is not used for partial-title matching.
+                    </p>
+                </section>
+
+                <section class="article-section" id="pseudocode">
+                    <span class="section-eyebrow">04 / PSEUDOCODE</span>
+                    <h2>Algorithm Pseudocode</h2>
+                    <p>
+                        The following pseudocode illustrates iterative Binary
+                        Search on a collection sorted by title.
+                    </p>
+                    <pre class="pseudocode"><code> BINARY-SEARCH(movies, target):
+     low = 0
+     high = length(movies) - 1
+
+     while low <= high:
+         mid = floor((low + high) / 2)
+
+         if movies[mid].title == target:
+             return movies[mid]
+
+         else if movies[mid].title < target:
+             low = mid + 1
+
+         else:
+             high = mid - 1
+
+     return NOT_FOUND</code></pre>
+                </section>
+
+                <section class="article-section" id="complexity">
+                    <span class="section-eyebrow">05 / COMPLEXITY ANALYSIS</span>
+                    <h2>Time & Space Complexity</h2>
+                    <p>
+                        Each iteration discards approximately half of the
+                        remaining elements. This logarithmic reduction makes
+                        Binary Search highly efficient on large sorted datasets.
+                    </p>
+
+                    <div class="complexity-table-wrapper">
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Case</th>
+                                    <th>Time Complexity</th>
+                                    <th>Explanation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Best</td>
+                                    <td><code>O(1)</code></td>
+                                    <td>The target is at the first midpoint.</td>
+                                </tr>
+                                <tr>
+                                    <td>Average</td>
+                                    <td><code>O(log n)</code></td>
+                                    <td>The search range is repeatedly halved.</td>
+                                </tr>
+                                <tr>
+                                    <td>Worst</td>
+                                    <td><code>O(log n)</code></td>
+                                    <td>The algorithm continues until the target is found or the range is empty.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="complexity-notes">
+                        <div>
+                            <h3>Auxiliary Space</h3>
+                            <p>
+                                O(1) for the iterative implementation because
+                                it uses only a fixed number of variables.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Important Requirement</h3>
+                            <p>
+                                The input must already be sorted. Sorting a
+                                collection separately has its own time and
+                                space costs, which are not included in the
+                                lookup complexity above.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="article-section" id="correctness">
+                    <span class="section-eyebrow">06 / CORRECTNESS</span>
+                    <h2>Why It Works</h2>
+                    <p>
+                        Binary Search maintains the invariant that, if the
+                        target exists, it must be within the current search
+                        interval.
+                    </p>
+                    <ul class="content-list">
+                        <li>
+                            <strong>Initialization:</strong> The initial
+                            interval contains the entire sorted collection.
+                        </li>
+                        <li>
+                            <strong>Maintenance:</strong> Comparing the middle
+                            title with the target safely eliminates the half
+                            that cannot contain the target, because the
+                            collection is sorted.
+                        </li>
+                        <li>
+                            <strong>Termination:</strong> The algorithm stops
+                            when the target is found or when the interval is
+                            empty. An empty interval means the target is absent.
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="article-section" id="evaluation">
+                    <span class="section-eyebrow">07 / EVALUATION</span>
+                    <h2>Advantages & Limitations</h2>
+
+                    <div class="pros-cons-grid">
+                        <div class="pros-card pros-cons-card">
+                            <h3>Advantages</h3>
+                            <ul>
+                                <li>Very efficient for large sorted collections.</li>
+                                <li>Requires only a constant amount of auxiliary space when implemented iteratively.</li>
+                                <li>Reduces the search range substantially with every comparison.</li>
+                            </ul>
+                        </div>
+
+                        <div class="cons-card pros-cons-card">
+                            <h3>Limitations</h3>
+                            <ul>
+                                <li>Requires sorted data.</li>
+                                <li>Only supports exact-title lookup in this project.</li>
+                                <li>Maintaining a sorted collection can introduce preprocessing costs.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-note">
+                        <strong>Benchmarking note</strong>
+                        <p>
+                            Binary Search and Linear Search perform different
+                            lookup tasks in this project: exact-title lookup
+                            versus partial-title matching. Their raw timings
+                            should therefore not be treated as a perfectly
+                            controlled head-to-head comparison.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Experimental Results -->
+                <section class="article-section" id="experimental-results">
+                    <span class="section-eyebrow">08 / EXPERIMENTAL RESULTS</span>
+                    <h2>From Theory to Observation</h2>
+
+                    <p>
+                        Our experiments evaluate searching algorithms across
+                        different input sizes. For Binary Search, the number
+                        of comparisons illustrates how repeatedly halving
+                        the search range reduces the work required as the
+                        dataset grows.
+                    </p>
+
+                    <p>
+                        The measured results and benchmarking methodology
+                        are presented on our dedicated benchmarking page.
+                    </p>
+
+                    <a href="benchmarking.html" class="article-inline-link">
+                        Explore the complete benchmark analysis
+                        <span aria-hidden="true">&#8594;</span>
+                    </a>
+                </section>
+
+                <div class="algorithm-page-navigation">
+                    <a href="linear-search.html" class="algorithm-nav-link">
+                        <span>Previous algorithm</span>
+                        <strong>&#8592; Linear Search</strong>
+                    </a>
+                    <a href="hash-search.html" class="algorithm-nav-link next">
+                        <span>Next algorithm</span>
+                        <strong>Hash Search &#8594;</strong>
+                    </a>
+                </div>
+
+            </article>
+
+            <aside class="algorithm-sidebar">
+
+                <div class="sidebar-panel">
+                    <span class="sidebar-heading">ON THIS PAGE</span>
+                    <nav class="sidebar-nav" aria-label="Page sections">
+                        <a href="#overview">Overview</a>
+                        <a href="#visualization">Visualization</a>
+                        <a href="#implementation">Implementation</a>
+                        <a href="#pseudocode">Pseudocode</a>
+                        <a href="#complexity">Complexity Analysis</a>
+                        <a href="#correctness">Correctness</a>
+                        <a href="#evaluation">Evaluation</a>
+                        <a href="#experimental-results">Experimental Results</a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-panel sidebar-next">
+                    <span class="sidebar-heading">UP NEXT</span>
+                    <h3>Hash Search</h3>
+                    <p>
+                        Discover how hash tables enable fast
+                        exact-title lookups.
+                    </p>
+                    <a href="hash-search.html">
+                        Next algorithm &#8594;
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a href="https://github.com/faaria16/the-media-atlas" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository
+                </a>
+                <span>Movie data provided by TMDB.</span>
+            </div>
+            <div class="footer-bottom">
+                Â© 2026 The Media Atlas Â· CPS 3440 Â· Algorithm Engineering Portfolio Project
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore full sorting as a movie ranking strategy, including its implementation and complexity.">
+    <title>Full Sorting | The Media Atlas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../assets/js/main.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span> <span class="wordmark-gradient">MEDIA</span> <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../pages/search.html">Search</a>
+                <a href="index.html" class="active">Algorithm Explorer</a>
+                <a href="../pages/about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="algorithm-detail-hero">
+            <div class="container">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <a href="index.html">Algorithm Explorer</a>
+                    <span>/</span>
+                    <span>Full Sorting</span>
+                </div>
+
+                <span class="section-eyebrow">RANKING STRATEGY 01</span>
+                <h1>Full <span class="gradient-text">Sorting</span></h1>
+                <p class="algorithm-hero-description">
+                    Rank every matching movie by its relevance score, then
+                    sort the complete collection to identify the highest-ranked results.
+                </p>
+
+                <div class="algorithm-facts">
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Best Case</span>
+                        <strong>O(n)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Average Case</span>
+                        <strong>O(n log n)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Worst Case</span>
+                        <strong>O(n log n)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Auxiliary Space</span>
+                        <strong>O(n)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section algorithm-content-section">
+            <div class="container algorithm-content">
+                <article class="algorithm-article">
+
+                <section class="article-section" id="overview">
+                    <span class="section-eyebrow">01 / OVERVIEW</span>
+                    <h2>How does it work?</h2>
+                    <p>
+                        Full Sorting ranks an entire collection of matching movies
+                        by calculating a score for each movie and arranging all
+                        records from highest to lowest score. Unlike Top-K Heap,
+                        which focuses on selecting only the best k results, Full
+                        Sorting produces a complete ordered collection.
+                    </p>
+                    <p>
+                        In The Media Atlas, each movie's ranking score combines
+                        search relevance, user rating, and popularity. This allows
+                        the system to prioritize movies that are more relevant
+                        to the user's search while considering additional ranking
+                        factors.
+                    </p>
+                </section>
+
+                <section class="algorithm-demo-section" id="visualization">
+                    <div class="article-section-heading">
+                        <span class="section-eyebrow">02 / VISUALIZATION</span>
+                        <h2>See it in action.</h2>
+                        <p>
+                            Every movie receives a ranking score. Full Sorting
+                            orders all scored movies from highest to lowest.
+                        </p>
+                    </div>
+
+                    <div class="demo-panel" id="full-sorting-demo">
+
+                        <div class="demo-panel-header">
+                            <div>
+                                <span class="demo-label">INTERACTIVE DEMONSTRATION</span>
+                                <h3>Ranking Movies by Score</h3>
+                            </div>
+                            <span class="pill">Full sorting</span>
+                        </div>
+
+                        <p class="demo-instruction">
+                            The movies begin in an unsorted order. Start the demonstration
+                            to score and sort every movie from highest to lowest.
+                        </p>
+
+                        <div class="demo-controls">
+                            <button type="button" data-start>Sort Movies</button>
+                            <button type="button" data-reset>Reset</button>
+                        </div>
+
+                        <div class="demo-status" data-status aria-live="polite">
+                            Ready to sort the movie collection.
+                        </div>
+
+                        <div data-items aria-live="polite"></div>
+
+                        <p class="demo-disclaimer">
+                            Educational demonstration using illustrative movie scores.
+                            Independent of the live movie-ranking backend.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <section class="article-section" id="implementation">
+                    <span class="section-eyebrow">03 / IMPLEMENTATION</span>
+                    <h2>Our Implementation</h2>
+                    <p>
+                        Full Sorting is a ranking strategy rather than a
+                        search algorithm. It takes the movies returned by
+                        a search operation, calculates a ranking score for
+                        each one, and orders the entire result collection.
+                    </p>
+
+                    <ol class="explanation-list">
+                        <li>
+                            <strong>Collect matching movies.</strong>
+                            Receive the collection of records produced by
+                            the selected search algorithm.
+                        </li>
+                        <li>
+                            <strong>Calculate ranking scores.</strong>
+                            Evaluate each movie using relevance, user rating,
+                            and popularity.
+                        </li>
+                        <li>
+                            <strong>Sort all records.</strong>
+                            Arrange every scored movie in descending order
+                            of ranking score.
+                        </li>
+                        <li>
+                            <strong>Return the ordered collection.</strong>
+                            The highest-scoring movies appear first.
+                        </li>
+                    </ol>
+
+                    <div class="benchmark-note">
+                        <strong>Ranking formula</strong>
+                        <p>
+                            Score = 0.60 Ã— Relevance + 0.25 Ã— Rating +
+                            0.15 Ã— Popularity. The component values are
+                            normalized before combining them. These weights
+                            are heuristic choices, not empirically validated
+                            measures of recommendation quality.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="article-section" id="pseudocode">
+                    <span class="section-eyebrow">04 / PSEUDOCODE</span>
+                    <h2>Algorithm Pseudocode</h2>
+                    <p>
+                        The pseudocode below illustrates scoring every
+                        matching movie and sorting the complete collection.
+                    </p>
+
+                    <pre class="pseudocode"><code>FULL-SORT-RANK(movies, query):
+    scored_movies = empty list
+
+    for each movie in movies:
+        relevance = calculate_relevance(movie, query)
+        rating = normalize_rating(movie.rating)
+        popularity = normalize_popularity(movie.popularity)
+
+        score = 0.60 * relevance
+              + 0.25 * rating
+              + 0.15 * popularity
+
+        add (movie, score) to scored_movies
+
+    sort scored_movies by score descending
+
+    return scored_movies</code></pre>
+
+                    <p class="pseudocode-note">
+                        The sorting operation uses the language's sorting
+                        implementation. The pseudocode describes the
+                        overall ranking strategy, not a custom sorting
+                        algorithm.
+                    </p>
+                </section>
+
+                <section class="article-section" id="complexity">
+                    <span class="section-eyebrow">05 / COMPLEXITY ANALYSIS</span>
+                    <h2>Time & Space Complexity</h2>
+                    <p>
+                        Full Sorting performs two major tasks: scoring
+                        every movie and sorting the resulting records.
+                        The sorting stage dominates the asymptotic time
+                        complexity for sufficiently large collections.
+                    </p>
+
+                    <div class="complexity-table-wrapper">
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Time Complexity</th>
+                                    <th>Explanation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Scoring</td>
+                                    <td><code>O(n)</code></td>
+                                    <td>Every movie receives a ranking score.</td>
+                                </tr>
+                                <tr>
+                                    <td>Sorting best case</td>
+                                    <td><code>O(n)</code></td>
+                                    <td>Adaptive sorting can benefit from already ordered input.</td>
+                                </tr>
+                                <tr>
+                                    <td>Sorting average case</td>
+                                    <td><code>O(n log n)</code></td>
+                                    <td>All scored movies are ordered.</td>
+                                </tr>
+                                <tr>
+                                    <td>Sorting worst case</td>
+                                    <td><code>O(n log n)</code></td>
+                                    <td>The sorting implementation maintains this asymptotic bound.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="complexity-notes">
+                        <div>
+                            <h3>Auxiliary Space</h3>
+                            <p>
+                                O(n) for the scored collection and sorting
+                                storage in this ranking workflow. The exact
+                                temporary memory depends on the sorting
+                                implementation.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Important Consideration</h3>
+                            <p>
+                                Full Sorting scores all n movies and orders
+                                all n records, even when the interface only
+                                needs to display a small number of results.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="article-section" id="correctness">
+                    <span class="section-eyebrow">06 / CORRECTNESS</span>
+                    <h2>Why It Works</h2>
+                    <p>
+                        Each movie receives a score according to the same
+                        ranking formula. Sorting the complete collection
+                        in descending score order produces an ordered
+                        ranking of all scored movies.
+                    </p>
+
+                    <ul class="content-list">
+                        <li>
+                            <strong>Completeness:</strong> Every input movie
+                            is scored and included in the collection being sorted.
+                        </li>
+                        <li>
+                            <strong>Consistent scoring:</strong> Each record
+                            is evaluated using the same ranking formula.
+                        </li>
+                        <li>
+                            <strong>Ordering:</strong> After sorting, no
+                            movie with a lower score should precede a movie
+                            with a higher score.
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="article-section" id="evaluation">
+                    <span class="section-eyebrow">07 / EVALUATION</span>
+                    <h2>Advantages & Limitations</h2>
+
+                    <div class="pros-cons-grid">
+                        <div class="pros-card pros-cons-card">
+                            <h3>Advantages</h3>
+                            <ul>
+                                <li>Produces a complete ordered ranking.</li>
+                                <li>Simple to understand and implement.</li>
+                                <li>Supports flexible ordering and access to every ranked result.</li>
+                                <li>Useful when the entire sorted collection is needed.</li>
+                            </ul>
+                        </div>
+
+                        <div class="cons-card pros-cons-card">
+                            <h3>Limitations</h3>
+                            <ul>
+                                <li>Sorts every movie even when only a few top results are required.</li>
+                                <li>Requires storage for the scored collection and sorting process.</li>
+                                <li>Can perform unnecessary work when the requested result count is small.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-note">
+                        <strong>Our benchmark comparison</strong>
+                        <p>
+                            Full Sorting is compared with Top-K Heap using
+                            the same ranking scores and input collections.
+                            Both strategies score all n movies; the key
+                            difference is whether all records are sorted
+                            or only the best k are selected.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="article-section" id="experimental-results">
+                    <span class="section-eyebrow">08 / EXPERIMENTAL RESULTS</span>
+                    <h2>How Does Full Sorting Perform?</h2>
+                    <p>
+                        We benchmarked Full Sorting against Top-K Heap using
+                        identical movie collections and ranking scores at
+                        different dataset sizes. Both strategies calculate
+                        scores for every movie, but differ in how they select
+                        and order the results.
+                    </p>
+                    <p>
+                        The experimental results show how execution time and
+                        memory usage change as the collection grows. The
+                        comparison helps evaluate when sorting the entire
+                        collection is practical and when selecting only the
+                        top results is more efficient.
+                    </p>
+                    <a href="benchmarking.html" class="text-link">
+                        Explore the full benchmark results &#8594;
+                    </a>
+                </section>
+
+                <div class="algorithm-page-navigation">
+                    <a href="inverted-index.html" class="algorithm-nav-link">
+                        <span>Previous algorithm</span>
+                        <strong>&#8592; Inverted Index</strong>
+                    </a>
+                    <a href="top-k-heap.html" class="algorithm-nav-link next">
+                        <span>Next strategy</span>
+                        <strong>Top-K Heap &#8594;</strong>
+                    </a>
+                </div>
+
+            </article>
+
+            <aside class="algorithm-sidebar">
+
+                <div class="sidebar-panel">
+                    <span class="sidebar-heading">ON THIS PAGE</span>
+                    <nav class="sidebar-nav" aria-label="Page sections">
+                        <a href="#overview">Overview</a>
+                        <a href="#visualization">Visualization</a>
+                        <a href="#implementation">Implementation</a>
+                        <a href="#pseudocode">Pseudocode</a>
+                        <a href="#complexity">Complexity Analysis</a>
+                        <a href="#correctness">Correctness</a>
+                        <a href="#evaluation">Evaluation</a>
+                        <a href="#experimental-results">Experimental Results</a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-panel sidebar-next">
+                    <span class="sidebar-heading">UP NEXT</span>
+                    <h3>Top-K Heap</h3>
+                    <p>
+                        Explore how a min-heap efficiently selects the highest-ranked
+                        movies without sorting the entire collection.
+                    </p>
+                    <a href="top-k-heap.html">
+                        Next strategy &#8594;
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a href="https://github.com/faaria16/the-media-atlas" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository
+                </a>
+                <span>Movie data provided by TMDB.</span>
+            </div>
+            <div class="footer-bottom">
+                Â© 2026 The Media Atlas Â· CPS 3440 Â· Algorithm Engineering Portfolio Project
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

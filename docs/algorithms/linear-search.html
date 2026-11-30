@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Understand Linear Search through an interactive movie-search demonstration, pseudocode and complexity analysis."
+    >
+
+    <meta name="theme-color" content="#100D14">
+
+    <title>Linear Search &#8212; The Media Atlas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="../index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span>
+                <span class="wordmark-gradient">MEDIA</span>
+                <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../pages/search.html" class="nav-link">Search</a>
+                <a href="index.html" class="nav-link active">Algorithm Explorer</a>
+                <a href="../pages/about.html" class="nav-link">About</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- Page introduction -->
+        <section class="algorithm-detail-hero">
+            <div class="container">
+
+                <div class="breadcrumb">
+                    <a href="index.html">Algorithm Explorer</a>
+                    <span>/</span>
+                    <span>Search Algorithms</span>
+                    <span>/</span>
+                    <span class="breadcrumb-current">Linear Search</span>
+                </div>
+
+                <span class="eyebrow">SEARCH ALGORITHM 01</span>
+
+                <h1>Linear <span class="text-gradient">Search.</span></h1>
+
+                <p class="algorithm-detail-lead">
+                    A straightforward searching technique that examines
+                    elements one at a time until the search condition is
+                    satisfied or the entire collection has been traversed.
+                </p>
+
+                <div class="algorithm-facts">
+                    <div class="algorithm-fact">
+                        <span>Time complexity</span>
+                        <strong>O(n)</strong>
+                    </div>
+
+                    <div class="algorithm-fact">
+                        <span>Auxiliary space</span>
+                        <strong>O(1)</strong>
+                    </div>
+
+                    <div class="algorithm-fact">
+                        <span>Data requirement</span>
+                        <strong>Unsorted list</strong>
+                    </div>
+
+                    <div class="algorithm-fact">
+                        <span>Search type</span>
+                        <strong>Partial title</strong>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Explanation -->
+        <section class="section algorithm-content-section">
+            <div class="container algorithm-content">
+
+                <div class="algorithm-article">
+
+                    <section class="article-section" id="overview">
+                        <span class="eyebrow">01 / OVERVIEW</span>
+
+                        <h2>How does it work?</h2>
+
+                        <p>
+                            Linear Search starts at the beginning of a collection
+                            and examines each element sequentially. It compares
+                            each movie's title against the search query and
+                            records any matches.
+                        </p>
+
+                        <p>
+                            Unlike Binary Search, Linear Search does not require
+                            the collection to be sorted. This makes it simple
+                            and flexible, although the number of comparisons
+                            can grow directly with the dataset size.
+                        </p>
+
+                        <div class="article-callout">
+                            <strong>In The Media Atlas</strong>
+
+                            <p>
+                                Our Linear Search implementation performs
+                                partial-title matching over the movie collection.
+                                It scans the dataset to collect matching records,
+                                rather than stopping at the first match.
+                            </p>
+                        </div>
+                    </section>
+
+
+                    <!-- Educational demonstration -->
+                    <section class="article-section" id="visualization">
+                        <span class="eyebrow">02 / VISUALIZATION</span>
+
+                        <h2>See it in action.</h2>
+
+                        <p>
+                            Imagine searching for the word "Batman".
+                            The algorithm checks each title in sequence
+                            and records titles containing the query.
+                        </p>
+
+                        <div class="demo-panel" id="linear-search-demo">
+
+                            <div class="demo-panel-header">
+                                <div>
+                                    <span class="demo-label">INTERACTIVE DEMONSTRATION</span>
+                                    <h3>Sequential title scan</h3>
+                                </div>
+                                <span class="pill">Sample dataset</span>
+                            </div>
+
+                            <div class="demo-controls">
+                                <input
+                                    type="text"
+                                    data-search-input
+                                    placeholder="Try Batman..."
+                                    aria-label="Movie title to search for"
+                                >
+                                <button type="button" data-start>Start Search</button>
+                                <button type="button" data-next>Next Step</button>
+                                <button type="button" data-reset>Reset</button>
+                            </div>
+
+                            <div class="demo-status" data-status aria-live="polite">
+                                Enter a movie title and select Start Search.
+                            </div>
+
+                            <div class="demo-movie-list" data-items aria-live="polite"></div>
+
+                            <p class="demo-disclaimer">
+                                Educational demonstration using a small sample dataset.
+                                This is independent of the live movie-search backend.
+                            </p>
+
+                        </div>
+                    </section>
+
+
+                    <!-- Implementation -->
+                    <section class="article-section" id="implementation">
+                        <span class="eyebrow">03 / IMPLEMENTATION</span>
+
+                        <h2>Our implementation.</h2>
+
+                        <p>
+                            The algorithm iterates through the movie records
+                            and checks whether each title contains the query.
+                            Matching records are collected in a result list.
+                        </p>
+
+                        <p>
+                            Because all records are examined to collect every
+                            partial-title match, the scan continues even after
+                            a match has been found.
+                        </p>
+
+                        <div class="implementation-details">
+                            <div>
+                                <span>Input</span>
+                                <strong>Movie collection and query string</strong>
+                            </div>
+
+                            <div>
+                                <span>Comparison</span>
+                                <strong>Case-insensitive partial-title matching</strong>
+                            </div>
+
+                            <div>
+                                <span>Output</span>
+                                <strong>Collection of matching movies</strong>
+                            </div>
+
+                            <div>
+                                <span>Preprocessing</span>
+                                <strong>None required</strong>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <!-- Pseudocode -->
+                    <section class="article-section" id="pseudocode">
+                        <span class="eyebrow">04 / PSEUDOCODE</span>
+
+                        <h2>The algorithm, step by step.</h2>
+
+                        <p>
+                            The following pseudocode describes the
+                            partial-title matching approach.
+                        </p>
+
+                        <pre class="pseudocode"><code>LINEAR-SEARCH(movies, query):
+
+                            results = empty list
+                            query = normalize(query)
+
+                            FOR each movie IN movies:
+
+                                title = normalize(movie.title)
+
+                                IF query is contained in title:
+                                    ADD movie TO results
+
+                            RETURN results</code></pre>
+
+                    </section>
+
+
+                    <!-- Complexity -->
+                    <section class="article-section" id="complexity">
+                        <span class="eyebrow">05 / COMPLEXITY ANALYSIS</span>
+
+                        <h2>Understanding its efficiency.</h2>
+
+                        <p>
+                            Let <strong>n</strong> represent the number of
+                            movie records. The algorithm examines every
+                            record to collect all matching titles.
+                        </p>
+
+                        <div class="complexity-table-wrapper">
+                            <table class="complexity-table">
+                                <thead>
+                                    <tr>
+                                        <th>Case</th>
+                                        <th>Time</th>
+                                        <th>Explanation</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>Best</td>
+                                        <td><code>O(n)</code></td>
+                                        <td>Every record is still examined.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Average</td>
+                                        <td><code>O(n)</code></td>
+                                        <td>All records are scanned.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Worst</td>
+                                        <td><code>O(n)</code></td>
+                                        <td>No matching record is found.</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Auxiliary space</td>
+                                        <td><code>O(1)</code></td>
+                                        <td>Excluding the output list.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="article-callout">
+                            <strong>A note on space complexity</strong>
+
+                            <p>
+                                The algorithm uses constant auxiliary space
+                                apart from its result list. If r records match,
+                                storing the returned results requires O(r)
+                                additional output space.
+                            </p>
+                        </div>
+
+                        <p>
+                            These bounds treat title comparisons as constant
+                            time for the purpose of the high-level analysis.
+                            More precisely, substring matching also depends
+                            on the lengths of the query and title strings.
+                        </p>
+                    </section>
+
+
+                    <!-- Correctness -->
+                    <section class="article-section" id="correctness">
+                        <span class="eyebrow">06 / CORRECTNESS</span>
+
+                        <h2>Why does it work?</h2>
+
+                        <p>
+                            The algorithm checks every movie title against
+                            the query using the same matching condition.
+                            Whenever that condition is satisfied, the movie
+                            is added to the result list.
+                        </p>
+
+                        <p>
+                            Since the complete collection is examined,
+                            every matching movie is included. Because a movie
+                            is added only when its title satisfies the
+                            matching condition, no non-matching movie is
+                            included.
+                        </p>
+
+                        <div class="correctness-points">
+                            <div>
+                                <span class="correctness-check">01</span>
+                                <p><strong>Completeness:</strong> Every matching title is examined and collected.</p>
+                            </div>
+
+                            <div>
+                                <span class="correctness-check">02</span>
+                                <p><strong>Soundness:</strong> Only titles satisfying the query condition are returned.</p>
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <!-- Advantages and limitations -->
+                    <section class="article-section" id="evaluation">
+                        <span class="eyebrow">07 / EVALUATION</span>
+
+                        <h2>Strengths and limitations.</h2>
+
+                        <div class="pros-cons-grid">
+
+                            <div class="pros-cons-card">
+                                <h3>Advantages</h3>
+
+                                <ul>
+                                    <li>Works with unsorted data.</li>
+                                    <li>Simple to implement and understand.</li>
+                                    <li>No preprocessing or index construction.</li>
+                                    <li>Supports partial-title matching.</li>
+                                </ul>
+                            </div>
+
+                            <div class="pros-cons-card">
+                                <h3>Limitations</h3>
+
+                                <ul>
+                                    <li>Scans the entire collection.</li>
+                                    <li>Work increases with dataset size.</li>
+                                    <li>Does not reuse search information.</li>
+                                    <li>Can be inefficient for repeated queries.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </section>
+
+
+                    <!-- Experimental Results -->
+                    <section class="article-section" id="experimental-results">
+                        <span class="eyebrow">08 / EXPERIMENTAL RESULTS</span>
+
+                        <h2>From theory to observation.</h2>
+
+                        <p>
+                            Our benchmark evaluates Linear Search across
+                            different input sizes, measuring the number
+                            of examined records and execution time.
+                        </p>
+
+                        <p>
+                            Since this implementation collects all partial
+                            matches, its record-inspection count grows
+                            proportionally with the number of movies.
+                        </p>
+
+                        <a href="benchmarking.html" class="article-inline-link">
+                            Explore the complete benchmark analysis
+                            <span aria-hidden="true">&#8594;</span>
+                        </a>
+                    </section>
+
+
+                    <!-- Page navigation -->
+                    <div class="algorithm-page-navigation">
+                        <a href="index.html" class="btn btn-secondary">
+                            &#8592; All Algorithms
+                        </a>
+
+                        <a href="binary-search.html" class="btn btn-primary">
+                            Next: Binary Search &#8594;
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- Sidebar -->
+                <aside class="algorithm-sidebar">
+
+                    <div class="sidebar-panel">
+                        <span class="sidebar-heading">ON THIS PAGE</span>
+                        <nav class="sidebar-nav" aria-label="Page sections">
+                            <a href="#overview">Overview</a>
+                            <a href="#visualization">Visualization</a>
+                            <a href="#implementation">Implementation</a>
+                            <a href="#pseudocode">Pseudocode</a>
+                            <a href="#complexity">Complexity Analysis</a>
+                            <a href="#correctness">Correctness</a>
+                            <a href="#evaluation">Evaluation</a>
+                            <a href="#experimental-results">Experimental Results</a>
+                        </nav>
+                    </div>
+
+                    <div class="sidebar-panel sidebar-next">
+                        <span class="sidebar-heading">UP NEXT</span>
+                        <h3>Binary Search</h3>
+                        <p>
+                            Explore how sorted data enables a much
+                            smaller search space.
+                        </p>
+                        <a href="binary-search.html">
+                            Next algorithm &#8594;
+                        </a>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-top">
+                <a
+                    href="https://github.com/faaria16/the-media-atlas"
+                    class="footer-github"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    GitHub Repository
+                </a>
+
+                <span class="footer-attribution">
+                    Movie data provided by TMDB.
+                </span>
+            </div>
+
+            <div class="footer-bottom">
+                Â© 2026 The Media Atlas Â· CPS 3440 Â· Algorithm Engineering Portfolio Project
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script src="../assets/js/main.js" defer></script>
+
+</body>
+</html>

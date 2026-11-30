@@ -1,0 +1,58 @@
+/* 8. Selection */
+::selection {
+    color: #FFFFFF;
+    background: var(--pink-rich);
+}
+
+
+/* 9. Responsive foundation */
+@media (max-width: 768px) {
+    :root {
+        --header-height: 68px;
+    }
+
+    .container {
+        width: min(calc(100% - 36px), var(--container-width));
+    }
+
+    .section {
+        padding-block: 64px;
+    }
+
+    .section-header {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .section {
+        padding-block: 52px;
+    }
+
+    .btn {
+        min-height: 44px;
+        padding-inline: 18px;
+    }
+}
+
+
+/* 10. Accessibility and reduced motion */
+:focus-visible {
+    outline: 2px solid var(--pink-soft);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

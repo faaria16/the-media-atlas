@@ -15,10 +15,14 @@ def build_movie_hash_table(movies):
     return hash_table
 
 
+
 def hash_search_exact(hash_table, query):
     """
     Find movies using an exact title lookup.
     """
     query = query.strip().lower()
+    operations = 1
 
-    return hash_table.get(query, [])
+    results = hash_table.get(query, [])
+
+    return results, operations

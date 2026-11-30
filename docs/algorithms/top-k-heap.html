@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore how Top-K Heap selects the highest-ranked movies efficiently without sorting the entire collection.">
+    <title>Top-K Heap | The Media Atlas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../assets/js/main.js" defer></script>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html" class="wordmark" aria-label="The Media Atlas home">
+                <span>THE</span> <span class="wordmark-gradient">MEDIA</span> <span>ATLAS</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../pages/search.html">Search</a>
+                <a href="index.html" class="active">Algorithm Explorer</a>
+                <a href="../pages/about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="algorithm-detail-hero">
+            <div class="container">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Home</a>
+                    <span>/</span>
+                    <a href="index.html">Algorithm Explorer</a>
+                    <span>/</span>
+                    <span>Top-K Heap</span>
+                </div>
+
+                <span class="section-eyebrow">RANKING STRATEGY 02</span>
+                <h1>Top-K <span class="gradient-text">Heap</span></h1>
+                <p class="algorithm-hero-description">
+                    Identify the highest-ranked movies using a bounded
+                    min-heap, without fully sorting the entire collection.
+                </p>
+
+                <div class="algorithm-facts">
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Best Case</span>
+                        <strong>O(n)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Average Case</span>
+                        <strong>O(n log k)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Worst Case</span>
+                        <strong>O(n log k)</strong>
+                    </div>
+                    <div class="algorithm-fact">
+                        <span class="fact-label">Auxiliary Space</span>
+                        <strong>O(k)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section algorithm-content-section">
+            <div class="container algorithm-content">
+                <article class="algorithm-article">
+
+                <section class="article-section" id="overview">
+                    <span class="section-eyebrow">01 / OVERVIEW</span>
+                    <h2>How does it work?</h2>
+                    <p>
+                        Top-K Heap is a ranking strategy that identifies
+                        the k highest-scoring movies from a collection
+                        without sorting every movie. It uses a bounded
+                        min-heap to maintain the best candidates while
+                        processing the input.
+                    </p>
+                    <p>
+                        The root of the min-heap contains the lowest score
+                        among the retained candidates. When a new movie
+                        has a higher score than the root, it replaces that
+                        movie. This process continues until every movie
+                        has been examined.
+                    </p>
+                    <div class="article-callout">
+                        <strong>In The Media Atlas</strong>
+                        <p>
+                            Our Top-K Heap strategy scores every matching
+                            movie but retains only the requested top k
+                            candidates during selection. The retained
+                            results are then ordered by descending score.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="algorithm-demo-section" id="visualization">
+                    <div class="article-section-heading">
+                        <span class="section-eyebrow">02 / VISUALIZATION</span>
+                        <h2>See it in action.</h2>
+                        <p>
+                            A min-heap keeps the best k movies seen so far.
+                            Its root is the lowest-scoring movie currently
+                            in the heap, making it easy to decide whether
+                            a new movie should replace it.
+                        </p>
+                    </div>
+
+                    <div class="demo-panel" id="top-k-heap-demo">
+
+                        <div class="demo-panel-header">
+                            <div>
+                                <span class="demo-label">INTERACTIVE DEMONSTRATION</span>
+                                <h3>Selecting the Top 3 Movies</h3>
+                            </div>
+                            <span class="pill">Min-heap Â· k = 3</span>
+                        </div>
+
+                        <p class="demo-instruction">
+                            Process the movies and watch the min-heap retain the
+                            three highest-scoring candidates.
+                        </p>
+
+                        <div class="demo-controls">
+                            <button type="button" data-start>Build Heap</button>
+                            <button type="button" data-reset>Reset</button>
+                        </div>
+
+                        <div class="demo-status" data-status aria-live="polite">
+                            Ready to process the movie collection.
+                        </div>
+
+                        <div data-items aria-live="polite"></div>
+
+                        <p class="demo-disclaimer">
+                            Educational demonstration using illustrative movie scores.
+                            Independent of the live movie-ranking backend.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <section class="article-section" id="implementation">
+                    <span class="section-eyebrow">03 / IMPLEMENTATION</span>
+                    <h2>Our Implementation</h2>
+                    <p>
+                        Top-K Heap is designed for situations where only
+                        the k highest-scoring records are needed from a
+                        much larger collection. A min-heap stores the
+                        current best candidates.
+                    </p>
+
+                    <ol class="explanation-list">
+                        <li>
+                            <strong>Choose k.</strong>
+                            Decide how many top-ranked movies are required.
+                        </li>
+                        <li>
+                            <strong>Initialize the heap.</strong>
+                            Start with an empty min-heap with a maximum
+                            capacity of k.
+                        </li>
+                        <li>
+                            <strong>Score every movie.</strong>
+                            Calculate the ranking score for each movie
+                            in the input collection.
+                        </li>
+                        <li>
+                            <strong>Maintain the best candidates.</strong>
+                            Insert movies until the heap contains k entries.
+                            After that, compare each new score with the root.
+                        </li>
+                        <li>
+                            <strong>Replace when necessary.</strong>
+                            If a new movie scores higher than the root,
+                            remove the root and insert the new movie.
+                        </li>
+                        <li>
+                            <strong>Return the top results.</strong>
+                            Sort the retained k movies by descending score
+                            before returning them.
+                        </li>
+                    </ol>
+
+                    <p>
+                        The algorithm still examines and scores every movie.
+                        Its advantage is that it avoids sorting the entire
+                        collection and retains only k candidates during
+                        selection.
+                    </p>
+                </section>
+
+                <section class="article-section" id="pseudocode">
+                    <span class="section-eyebrow">04 / PSEUDOCODE</span>
+                    <h2>Algorithm Pseudocode</h2>
+                    <p>
+                        The following pseudocode uses a min-heap whose
+                        root is the lowest-scoring movie among the
+                        retained candidates.
+                    </p>
+
+                    <pre class="pseudocode"><code>TOP-K-HEAP(movies, query, k):
+    heap = empty min-heap
+
+    for each movie in movies:
+        score = calculate_ranking_score(movie, query)
+
+        if size(heap) < k:
+            insert (score, movie) into heap
+
+        else if score > minimum(heap):
+            remove minimum(heap)
+            insert (score, movie) into heap
+
+    return heap sorted by score descending</code></pre>
+
+                    <p class="pseudocode-note">
+                        This describes the selection strategy. The final
+                        ordering of the retained k entries takes up to
+                        O(k log k) time.
+                    </p>
+                </section>
+
+                <section class="article-section" id="complexity">
+                    <span class="section-eyebrow">05 / COMPLEXITY ANALYSIS</span>
+                    <h2>Time & Space Complexity</h2>
+                    <p>
+                        Every movie is scored, but heap operations are
+                        performed on a structure containing at most k
+                        elements. This makes the selection stage more
+                        efficient than sorting all n movies when k is small.
+                    </p>
+
+                    <div class="complexity-table-wrapper">
+                        <table class="complexity-table">
+                            <thead>
+                                <tr>
+                                    <th>Operation</th>
+                                    <th>Time Complexity</th>
+                                    <th>Explanation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Scoring</td>
+                                    <td><code>O(n)</code></td>
+                                    <td>Every movie receives a ranking score.</td>
+                                </tr>
+                                <tr>
+                                    <td>Heap selection</td>
+                                    <td><code>O(n log k)</code></td>
+                                    <td>Each candidate can require a heap update.</td>
+                                </tr>
+                                <tr>
+                                    <td>Final ordering</td>
+                                    <td><code>O(k log k)</code></td>
+                                    <td>The retained top k movies are sorted for output.</td>
+                                </tr>
+                                <tr>
+                                    <td>Overall</td>
+                                    <td><code>O(n log k + k log k)</code></td>
+                                    <td>Scoring and selection, followed by ordering the retained results.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="complexity-notes">
+                        <div>
+                            <h3>Auxiliary Space</h3>
+                            <p>
+                                O(k) for the bounded heap. The algorithm
+                                retains at most k movie candidates during
+                                selection.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Best Case</h3>
+                            <p>
+                                O(n) when no heap replacement is required
+                                after the heap is filled, plus the final
+                                O(k log k) ordering step. The overall bound
+                                is O(n + k log k).
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="article-section" id="correctness">
+                    <span class="section-eyebrow">06 / CORRECTNESS</span>
+                    <h2>Why It Works</h2>
+                    <p>
+                        The heap maintains the invariant that it contains
+                        the highest-scoring k movies encountered so far.
+                        Its root is the lowest score among those retained
+                        candidates.
+                    </p>
+
+                    <ul class="content-list">
+                        <li>
+                            <strong>Initialization:</strong> Before k movies
+                            have been processed, every processed movie is
+                            retained in the heap.
+                        </li>
+                        <li>
+                            <strong>Maintenance:</strong> Once the heap
+                            reaches capacity, a new movie replaces the
+                            root only when its score is higher. Otherwise,
+                            it cannot belong in the current top k.
+                        </li>
+                        <li>
+                            <strong>Termination:</strong> After all n movies
+                            have been examined, the heap contains the
+                            highest-scoring k candidates. Sorting those
+                            candidates produces the final ranked output.
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="article-section" id="evaluation">
+                    <span class="section-eyebrow">07 / EVALUATION</span>
+                    <h2>Evaluation</h2>
+
+                    <div class="pros-cons-grid">
+                        <div class="pros-card pros-cons-card">
+                            <h3>Advantages</h3>
+                            <ul>
+                                <li>Uses O(k) heap storage instead of retaining a fully sorted collection.</li>
+                                <li>Efficient when k is much smaller than n.</li>
+                                <li>Maintains the best candidates while processing the input.</li>
+                                <li>Well suited to top-result selection.</li>
+                            </ul>
+                        </div>
+
+                        <div class="cons-card pros-cons-card">
+                            <h3>Limitations</h3>
+                            <ul>
+                                <li>Still scores every movie in the input.</li>
+                                <li>Does not produce a complete ordering of all n movies.</li>
+                                <li>Requires a final ordering step for ranked output.</li>
+                                <li>When k approaches n, its advantage over full sorting becomes smaller.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-note">
+                        <strong>Our benchmark comparison</strong>
+                        <p>
+                            We compare Top-K Heap and Full Sorting on the
+                            same movie collections, using the same ranking
+                            scores and the same requested top-k value.
+                            Both methods score all n movies, allowing the
+                            selection and sorting strategies to be compared
+                            under a controlled workload.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="article-section" id="experimental-results">
+                    <span class="section-eyebrow">08 / EXPERIMENTAL RESULTS</span>
+                    <h2>How Does Top-K Heap Perform?</h2>
+                    <p>
+                        We benchmarked Top-K Heap against Full Sorting
+                        using identical movie collections, ranking scores,
+                        and top-k requirements across different dataset
+                        sizes. Both strategies score every movie, but
+                        Top-K Heap retains only the best k candidates
+                        during selection.
+                    </p>
+                    <p>
+                        Our experiments examine execution time and
+                        memory usage as the dataset grows. They help
+                        demonstrate when maintaining a bounded heap
+                        offers an advantage over sorting the complete
+                        collection.
+                    </p>
+                    <a href="benchmarking.html" class="text-link">
+                        Explore the full benchmark results &#8594;
+                    </a>
+                </section>
+
+                <div class="algorithm-page-navigation">
+                    <a href="full-sorting.html" class="algorithm-nav-link">
+                        <span>Previous strategy</span>
+                        <strong>&#8592; Full Sorting</strong>
+                    </a>
+                    <a href="benchmarking.html" class="algorithm-nav-link next">
+                        <span>Continue exploring</span>
+                        <strong>Results & Benchmarking &#8594;</strong>
+                    </a>
+                </div>
+
+            </article>
+
+            <aside class="algorithm-sidebar">
+
+                <div class="sidebar-panel">
+                    <span class="sidebar-heading">ON THIS PAGE</span>
+                    <nav class="sidebar-nav" aria-label="Page sections">
+                        <a href="#overview">Overview</a>
+                        <a href="#visualization">Visualization</a>
+                        <a href="#implementation">Implementation</a>
+                        <a href="#pseudocode">Pseudocode</a>
+                        <a href="#complexity">Complexity Analysis</a>
+                        <a href="#correctness">Correctness</a>
+                        <a href="#evaluation">Evaluation</a>
+                        <a href="#experimental-results">Experimental Results</a>
+                    </nav>
+                </div>
+
+                <div class="sidebar-panel sidebar-next">
+                    <span class="sidebar-heading">UP NEXT</span>
+                    <h3>Benchmarking</h3>
+                    <p>
+                        Compare the experimental performance of the
+                        searching and ranking strategies.
+                    </p>
+                    <a href="benchmarking.html">
+                        Explore benchmarks &#8594;
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a href="https://github.com/faaria16/the-media-atlas" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository
+                </a>
+                <span>Movie data provided by TMDB.</span>
+            </div>
+            <div class="footer-bottom">
+                Â© 2026 The Media Atlas Â· CPS 3440 Â· Algorithm Engineering Portfolio Project
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

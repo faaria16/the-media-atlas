@@ -140,22 +140,45 @@ the-media-atlas/
 └── .gitignore
 ```
 
-## Installation and Setup
+## Explore the Live Project Portfolio
+
+Start by visiting the published project portfolio:
+
+**[Visit The Media Atlas](https://faaria16.github.io/the-media-atlas/)**
+
+The portfolio provides an overview of the project, including:
+
+- The four movie search algorithms and their implementations.
+- The two ranking algorithms and their approaches.
+- Algorithm visualizations and complexity analysis.
+- Benchmark results and performance comparisons.
+- Project architecture, dataset information, and technologies used.
+
+Explore individual sections:
+
+- [Algorithm Explorer](https://faaria16.github.io/the-media-atlas/algorithms/index.html)
+- [About the Project](https://faaria16.github.io/the-media-atlas/pages/about.html)
+
+The portfolio is hosted on GitHub Pages and can be accessed directly through a web browser. No installation or local server is required.
+
+## Run the Movie Search Application
+
+The interactive movie search application is a separate Flask-based application. Unlike the static portfolio, it must run locally on your computer.
 
 ### Prerequisites
 
 - Python 3.10 or newer
 - Git
-- A TMDB account (only required to generate the dataset)
+- A TMDB account and API Read Access Token (required to generate the movie dataset)
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/faaria16/the-media-atlas.git
 cd the-media-atlas
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create and Activate a Virtual Environment
 
 **Windows (PowerShell):**
 
@@ -167,19 +190,19 @@ python -m venv .venv
 **macOS / Linux:**
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 4. Generate the movie dataset
+### 4. Configure Your TMDB API Token
 
-The movie dataset is not included in this repository. You must generate it locally before running the Flask application.
+The movie dataset is collected from TMDB.
 
 **A. Obtain a TMDB API Read Access Token**
 
@@ -193,17 +216,24 @@ For further instructions, see the [official TMDB authentication guide](https://d
 
 **B. Configure your environment**
 
-Create a `.env` file in the project root and add:
+1. Locate `.env.example` in the project root.
+2. Make a copy of the file and name the copy `.env`.
+3. Open `.env` in a text editor.
+4. Replace the placeholder with your TMDB API Read Access Token.
+
+Your `.env` file should contain:
 
 ```env
-TMDB_ACCESS_TOKEN=your_tmdb_read_access_token
+TMDB_ACCESS_TOKEN=your_actual_token_here
 ```
 
-Replace the placeholder with your actual token.
+Keep your `.env` file private. It is excluded from Git and should never be committed to the repository.
 
-Never share or commit your token. The `.env` file is excluded from Git.
+### 5. Generate the Movie Dataset
 
-**C. Collect the movie dataset**
+The cleaned movie dataset is not included in the repository. It must be generated locally before the Flask application can run.
+
+**A. Collect the movie dataset**
 
 Run:
 
@@ -211,11 +241,11 @@ Run:
 python -m src.data_collection.collect_balanced_dataset
 ```
 
-The collection script aims to retrieve a year-balanced sample of 100,000 movies from TMDB, subject to API availability and the collection filters. It saves collection progress locally and supports resuming interrupted collections.
+The collection script aims to retrieve a year-balanced sample of 100,000 movies from TMDB, subject to API availability and collection filters. It saves collection progress locally and supports resuming interrupted collections.
 
 Collection may take a considerable amount of time.
 
-**D. Clean the collected dataset**
+**B. Clean the collected dataset**
 
 After collection completes, run:
 
@@ -223,54 +253,45 @@ After collection completes, run:
 python -m src.preprocessing.clean_balanced_dataset
 ```
 
-This creates:
+The application expects the cleaned dataset at:
 
-`data/processed/movies_balanced_cleaned.json`
+```text
+data/processed/movies_balanced_cleaned.json
+```
 
-The Flask application uses this file when loading movie records and building its search indexes.
+### 6. Start the Movie Search Application
 
-
-### 5. Run the application
-
-A locally generated cleaned dataset is required before starting the application.
+Once the cleaned dataset has been generated, start the Flask application.
 
 **Windows:**
 
 Double-click `start_media_atlas.bat` in the project folder.
 
-The launcher automatically starts the Flask server and opens the application in your default browser.
+Alternatively, run:
 
-Keep the terminal window open while using the application. Press `Ctrl+C` to stop the server.
+```bash
+python scripts/start_app.py
+```
 
 **macOS / Linux:**
 
-Start the Flask server manually:
+With the virtual environment activated, run:
 
 ```bash
-python run.py
+python scripts/start_app.py
 ```
 
-Open the application at:
+The launcher starts the Flask server, checks that the application is ready, and automatically opens it in your default browser.
 
-http://127.0.0.1:5000
+If the browser does not open automatically, visit:
 
-Keep the terminal open while using the application. Press `Ctrl+C` to stop the server.
+**http://127.0.0.1:5000**
 
-**Note:** A TMDB token is only required when collecting or refreshing the dataset. It is not needed to run the application once the cleaned dataset has been generated.
+You can now search for movies, select different search algorithms, explore matching results, and compare ranking approaches.
 
-### 6. Explore the Algorithm Portfolio
+Keep the terminal window open while using the application. Press `Ctrl+C` in the terminal to stop the server.
 
-The project also includes a static portfolio documenting the implemented algorithms, their complexity, visualizations, correctness, and benchmark results.
-
-To view it locally, open a separate terminal in the project root and run:
-
-```bash
-python -m http.server 8000 --directory docs
-```
-
-Open the following address in your browser: http://127.0.0.1:8000
-
-The portfolio is independent of the Flask application and does not require the movie dataset or a TMDB access token.
+**Note:** A TMDB API token is only required when collecting or refreshing the dataset. It is not needed to run the application once the cleaned dataset has been generated.
 
 ## Benchmarking
 

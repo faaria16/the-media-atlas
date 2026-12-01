@@ -221,24 +221,29 @@ __marimo__/
 
 # Environment variables and secrets
 .env
+.env.*
+!.env.example
+.envrc
 
 # Python virtual environments
 .venv/
+env/
+venv/
+ENV/
 
 # Python cache files
 __pycache__/
 *.py[cod]
 
-# Local data files
+# Local datasets and collection progress
 data/raw/
+data/collection/
+data/processed/*.json
 
 # Temporary files from the earlier unbalanced collection attempt
-data/collection/
-data/processed/movies_100k_cleaned.json
 src/data_collection/collect_large_dataset.py
 src/preprocessing/clean_large_dataset.py
-
-# Temporary TMDB connection diagnostic
 test_tmdb_connection.py
 
+# Temporary CSS backups
 docs/assets/css/*.backup.css

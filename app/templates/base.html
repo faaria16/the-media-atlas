@@ -62,7 +62,15 @@
 
     <footer class="site-footer">
         <p>© 2026 The Media Atlas · CPS 3440 · Algorithm Engineering Portfolio Project</p>
-        <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+
+        <div class="tmdb-attribution">
+            <img
+                src="{{ url_for('static', filename='images/tmdb_logo.svg') }}"
+                alt="The Movie Database (TMDB)"
+                class="tmdb-logo"
+            >
+            <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        </div>
     </footer>
 
     {% block scripts %}{% endblock %}

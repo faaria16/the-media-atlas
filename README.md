@@ -67,10 +67,12 @@ The ranking system combines these factors into a normalized score to determine t
 
 ## Project Structure
 
+```text
 the-media-atlas/
-│
 ├── app/
 │   ├── static/
+│   │   ├── images/
+│   │   │   └── tmdb_logo.svg
 │   │   ├── script.js
 │   │   └── style.css
 │   ├── templates/
@@ -78,7 +80,6 @@ the-media-atlas/
 │   ├── __init__.py
 │   ├── data.py
 │   └── routes.py
-│
 ├── benchmarks/
 │   ├── results/
 │   │   ├── graphs/
@@ -91,12 +92,10 @@ the-media-atlas/
 │   ├── benchmark_search.py
 │   ├── visualize_large_results.py
 │   └── visualize_results.py
-│
 ├── data/
-│   ├── processed/          # Generated locally; excluded from Git
-│   ├── raw/                # Generated locally; excluded from Git
-│   └── collection/         # Local collection progress; excluded from Git
-│
+│   ├── processed/              # Generated locally; excluded from Git
+│   ├── raw/                    # Generated locally; excluded from Git
+│   └── collection/             # Local collection progress; excluded from Git
 ├── docs/
 │   ├── algorithms/
 │   │   ├── index.html
@@ -109,12 +108,13 @@ the-media-atlas/
 │   │   └── benchmarking.html
 │   ├── assets/
 │   │   ├── css/
-│   │   └── js/
+│   │   ├── js/
+│   │   └── images/
+│   │       └── tmdb_logo.svg
 │   ├── pages/
 │   │   ├── search.html
 │   │   └── about.html
 │   └── index.html
-│
 ├── src/
 │   ├── algorithms/
 │   │   ├── binary_search.py
@@ -130,17 +130,15 @@ the-media-atlas/
 │   └── preprocessing/
 │       ├── clean_balanced_dataset.py
 │       └── clean_movies.py
-│
 ├── scripts/
 │   └── start_app.py
-│
 ├── start_media_atlas.bat
 ├── run.py
 ├── requirements.txt
 ├── README.md
 ├── .env.example
 └── .gitignore
-
+```
 
 ## Installation and Setup
 

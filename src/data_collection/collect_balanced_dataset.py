@@ -190,7 +190,9 @@ def load_staged_movies():
 
 
 def save_progress(progress):
-    """Save progress using an atomic file replacement."""
+    """Save progress using an atomic file replacement with retries."""
+
+    import time
 
     COLLECTION_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -199,7 +201,15 @@ def save_progress(progress):
     with open(temporary_file, "w", encoding="utf-8") as file:
         json.dump(progress, file, indent=4)
 
-    os.replace(temporary_file, PROGRESS_FILE)
+    for attempt in range(10):
+        try:
+            os.replace(temporary_file, PROGRESS_FILE)
+            return
+        except PermissionError:
+            if attempt == 9:
+                raise
+
+            time.sleep(1)
 
 
 def load_progress():

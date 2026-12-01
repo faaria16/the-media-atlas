@@ -314,7 +314,7 @@ The experiment checks whether both algorithms produce identical Top-K results an
 
 Benchmark results are stored in `benchmarks/results/` as CSV files. Performance visualizations are stored in `benchmarks/results/graphs/`.
 
-The large-scale ranking experiment demonstrates how the Top-K Min-Heap approach performs compared with Full Sorting as the dataset grows.
+The large-scale ranking experiment showed that, for a top-10 request on 100,000 movies, Top-K Min-Heap was approximately 8.9% faster than Full Sorting and used approximately 99.89% less Python-tracked peak memory. Both algorithms returned identical top-10 results in all tested configurations.
 
 ## Academic Context
 
